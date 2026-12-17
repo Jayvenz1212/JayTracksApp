@@ -7,7 +7,10 @@ const FILES_TO_CACHE = [
     "./Expenses.js",
     "./manifest.json",
     "./icon-192.png",
-    "./icon-512.png"
+    "./icon-512.png",
+    "./Smoking.html",
+    "./Smoking.css",
+    "./Smoking.js",
 ];
 
 // INSTALL
