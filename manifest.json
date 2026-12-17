@@ -1,0 +1,12 @@
+
+{
+    "name": "JayTracks - Expense Tracker",
+    "short_name": "JayTracks",
+    "description": "Daily Allowance and Expense Tracker",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#111827",
+    "theme_color": "#111827"
+}
