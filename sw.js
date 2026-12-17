@@ -1,7 +1,7 @@
-const CACHE_NAME = "jaytracks-offline-v2";
+
+const CACHE_NAME = "jaytracks-offline-v3";
 
 const FILES_TO_CACHE = [
-    "./",
     "./Expense.html",
     "./Expenses.css",
     "./Expenses.js",
@@ -10,7 +10,7 @@ const FILES_TO_CACHE = [
     "./icon-512.png"
 ];
 
-// INSTALL AND CACHE FILES
+// INSTALL
 self.addEventListener("install", event => {
     event.waitUntil(
         caches.open(CACHE_NAME).then(cache => {
@@ -36,29 +36,25 @@ self.addEventListener("activate", event => {
     self.clients.claim();
 });
 
-// LOAD FILES OFFLINE
+// FETCH
 self.addEventListener("fetch", event => {
-
     if (event.request.method !== "GET") {
         return;
     }
 
     event.respondWith(
         caches.match(event.request).then(cachedFile => {
-
             if (cachedFile) {
                 return cachedFile;
             }
 
             return fetch(event.request).catch(() => {
-
                 if (event.request.mode === "navigate") {
                     return caches.match("./Expense.html");
                 }
 
                 return new Response("Offline file unavailable.", {
-                    status: 503,
-                    statusText: "Offline"
+                    status: 503
                 });
             });
         })
