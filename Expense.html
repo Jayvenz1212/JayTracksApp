@@ -18,15 +18,26 @@
 <div class="container">
 
     <header>
-        <h1>🟢 JayTracks</h1>
-        <p>Daily Allowance & Expense Tracker</p>
-        <span class="offline-status" id="connectionStatus">
-            Checking connection...
-        </span>
+    <h1>🟢 JayTracks</h1>
+    <p>Daily Allowance & Expense Tracker</p>
+
+    <span class="offline-status" id="connectionStatus">
+        Checking connection...
+    </span>
+
+    <div class="page-navigation">
+        <a href="Expense.html" class="nav-link active">
+            💰 Daily Expenses
+        </a>
+
+        <a href="Smoking.html" class="nav-link">
+            🚭 Smoking Tracker
+        </a>
+    </div>
     </header>
 
     <!-- SELECT DATE -->
-    <section class="card">
+    <section class="card">  
         <h2>Select Date</h2>
         <input type="date" id="selectedDate">
         <p id="currentDate"></p>
