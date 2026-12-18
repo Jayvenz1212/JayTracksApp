@@ -11,6 +11,7 @@
     <meta name="description" content="Personal smoking activity monitor">
 
     <link rel="stylesheet" href="Smoking.css">
+    <link rel="manifest" href="manifest.json">
 </head>
 <body>
 
@@ -21,8 +22,17 @@
         <p>Smoking Activity Monitor</p>
 
         <div class="page-navigation">
-            <a href="Expense.html" class="nav-link">💰 Daily Expenses</a>
-            <a href="Smoking.html" class="nav-link active">🚭 Smoking Tracker</a>
+             <a href="Expense.html" class="nav-link">
+                💰 Daily Expenses
+            </a>
+
+            <a href="Smoking.html" class="nav-link">
+                🚭 Smoking Tracker
+            </a>
+
+            <a href="Workout.html" class="nav-link">
+                💪 Workout Tracker
+            </a>
         </div>
     </header>
 
@@ -30,7 +40,7 @@
     <section class="summary-grid">
 
         <div class="summary-card">
-            <p>Total Cigarettes</p>
+            <p>Total Cigarettes Recorded</p>
             <h2 id="totalCigarettes">0</h2>
         </div>
 
@@ -55,7 +65,7 @@
     <section class="card">
 
         <h2>Add Daily Record</h2>
-        <p>Enter your daily cigarette count and spending.</p>
+        <p>Record the number of cigarettes and money spent for a date.</p>
 
         <form id="smokingForm">
 
@@ -97,11 +107,11 @@
         <h2>Smoking Behaviour Feedback</h2>
 
         <p class="feedback-description">
-            Your feedback updates automatically based on the cigarette
-            count entered above.
+            Feedback updates as you enter your count and includes
+            any records already saved for the selected date.
         </p>
 
-        <div id="smokingFeedback" class="feedback neutral">
+        <div id="smokingFeedback" class="feedback neutral" aria-live="polite">
             Enter your cigarette count to see your feedback.
         </div>
 
