@@ -1,0 +1,474 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #111827;
+    color: #f9fafb;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #4ade80;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #9ca3af;
+    margin-bottom: 10px;
+}
+
+/* NAVIGATION */
+
+.page-navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.nav-link {
+    display: inline-block;
+    padding: 12px 18px;
+    background: #1f2937;
+    color: #9ca3af;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #16a34a;
+    color: white;
+    border-color: #16a34a;
+}
+
+/* SUMMARY */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.summary-card {
+    background: #1f2937;
+    border: 1px solid #374151;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.summary-card p {
+    color: #9ca3af;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.summary-card h2 {
+    color: #4ade80;
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+/* MAIN CARDS */
+
+.card {
+    background: #1f2937;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #374151;
+}
+
+.card h2 {
+    margin-bottom: 15px;
+}
+
+.card > p {
+    color: #9ca3af;
+    margin-bottom: 12px;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #d1d5db;
+    font-size: 14px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    background: #111827;
+    color: #f9fafb;
+    border: 1px solid #4b5563;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+input:focus,
+select:focus {
+    border-color: #4ade80;
+}
+
+input[type="date"] {
+    color-scheme: dark;
+}
+
+/* PROGRESS */
+
+.progress-section {
+    background: #111827;
+    border: 1px solid #374151;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    color: #d1d5db;
+}
+
+.progress-header strong {
+    color: #4ade80;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #374151;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressFill {
+    width: 0%;
+    height: 100%;
+    background: #16a34a;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+#setProgress {
+    color: #9ca3af;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* EXERCISE CARDS */
+
+.exercise-card {
+    background: #111827;
+    border: 1px solid #374151;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.exercise-card h3 {
+    color: #4ade80;
+    margin-bottom: 12px;
+}
+
+/* SMALL EXERCISE GUIDE IMAGE */
+
+.exercise-image-wrapper {
+    width: 150px;
+    height: 120px;
+    margin-bottom: 12px;
+    background: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.exercise-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #ffffff;
+}
+
+.image-status {
+    color: #9ca3af;
+    font-size: 11px;
+    padding: 8px;
+    text-align: center;
+}
+
+.exercise-info {
+    color: #4ade80;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.exercise-description {
+    color: #d1d5db;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* SET ROWS */
+
+.set-heading,
+.set-row {
+    display: grid;
+    grid-template-columns: 0.7fr 1.2fr 1.2fr 0.8fr;
+    gap: 10px;
+    align-items: center;
+}
+
+.set-heading {
+    color: #9ca3af;
+    font-size: 12px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.set-row {
+    margin-bottom: 10px;
+}
+
+.set-number {
+    text-align: center;
+    color: #d1d5db;
+    font-size: 14px;
+}
+
+.set-row input[type="number"] {
+    min-width: 0;
+    padding: 10px 6px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* SET CHECKBOX */
+
+.set-check {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.set-check input {
+    width: 20px;
+    height: 20px;
+    accent-color: #16a34a;
+    cursor: pointer;
+}
+
+/* BUTTONS */
+
+button {
+    padding: 13px;
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #15803d;
+}
+
+.save-btn {
+    width: 100%;
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+/* SEARCH */
+
+.search-area {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+#clearSearch {
+    background: #4b5563;
+}
+
+#clearSearch:hover {
+    background: #374151;
+}
+
+#searchMessage {
+    color: #4ade80;
+    font-size: 14px;
+}
+
+/* HISTORY */
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.history-card {
+    background: #111827;
+    border: 1px solid #374151;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.history-card h3 {
+    color: #4ade80;
+    margin-bottom: 12px;
+}
+
+.history-card p {
+    color: #d1d5db;
+    margin-bottom: 9px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.history-card .history-completed {
+    color: #4ade80;
+    font-weight: bold;
+}
+
+.history-exercise {
+    background: #1f2937;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+.history-exercise h4 {
+    color: #4ade80;
+    margin-bottom: 8px;
+}
+
+.history-exercise p {
+    font-size: 13px;
+}
+
+.delete-btn {
+    background: #dc2626;
+    margin-top: 12px;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+.empty {
+    color: #9ca3af;
+    text-align: center;
+    padding: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    body {
+        padding: 12px;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .summary-card {
+        padding: 15px;
+    }
+
+    .summary-card h2 {
+        font-size: 18px;
+    }
+
+    .page-navigation {
+        flex-direction: column;
+    }
+
+    .nav-link {
+        width: 100%;
+        text-align: center;
+    }
+
+    .exercise-card {
+        padding: 12px;
+    }
+
+    .exercise-image-wrapper {
+        width: 125px;
+        height: 100px;
+    }
+
+    .set-heading,
+    .set-row {
+        grid-template-columns: 0.6fr 1fr 1fr 0.7fr;
+        gap: 5px;
+    }
+
+    .set-heading {
+        font-size: 10px;
+    }
+
+    .set-row input[type="number"] {
+        padding: 9px 3px;
+        font-size: 12px;
+    }
+}

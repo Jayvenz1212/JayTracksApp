@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JayTracks - Workout Tracker</title>
+
+    <meta name="theme-color" content="#111827">
+    <meta name="description" content="Personal Workout Tracker">
+
+    <link rel="stylesheet" href="Workout.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>🟢 JayTracks</h1>
+        <p>Workout Activity Tracker</p>
+
+        <nav class="page-navigation">
+            <a href="Expense.html" class="nav-link">
+                💰 Daily Expenses
+            </a>
+
+            <a href="Smoking.html" class="nav-link">
+                🚭 Smoking Tracker
+            </a>
+
+            <a href="Workout.html" class="nav-link active">
+                💪 Workout Tracker
+            </a>
+        </nav>
+    </header>
+
+    <!-- WORKOUT SUMMARY -->
+
+    <section class="summary-grid">
+
+        <div class="summary-card">
+            <p>Total Workouts</p>
+            <h2 id="totalWorkouts">0</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Total Sets Completed</p>
+            <h2 id="totalSets">0</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Total Exercises</p>
+            <h2 id="totalExercises">0</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>This Month</p>
+            <h2 id="monthlyWorkouts">0</h2>
+        </div>
+
+    </section>
+
+    <!-- WORKOUT FORM -->
+
+    <section class="card">
+
+        <h2>Record Workout</h2>
+
+        <p>Select your workout and record your sets.</p>
+
+        <div class="form-group">
+
+            <label for="workoutDate">Workout Date</label>
+
+            <input type="date" id="workoutDate" required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="workoutType">Workout Day</label>
+
+            <select id="workoutType">
+
+                <option value="upperA">Monday - Upper A</option>
+
+                <option value="lowerA">Tuesday - Lower A</option>
+
+                <option value="upperB">Thursday - Upper B</option>
+
+                <option value="lowerB">Saturday - Lower B</option>
+
+            </select>
+
+        </div>
+
+        <!-- PROGRESS -->
+
+        <div class="progress-section">
+
+            <div class="progress-header">
+                <span>Workout Progress</span>
+                <strong id="progressText">0%</strong>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+
+            <p id="setProgress">0 of 0 sets completed</p>
+
+        </div>
+
+        <!-- EXERCISES -->
+
+        <div id="exerciseContainer"></div>
+
+        <button type="button" id="saveWorkout" class="save-btn">
+            Save Workout
+        </button>
+
+    </section>
+
+    <!-- WORKOUT HISTORY -->
+
+    <section class="card">
+
+        <h2>Workout History</h2>
+
+        <div class="search-area">
+
+            <label for="searchDate">Search History by Date</label>
+
+            <input type="date" id="searchDate">
+
+            <button type="button" id="clearSearch">
+                Show All Records
+            </button>
+
+        </div>
+
+        <p id="searchMessage"></p>
+
+        <div id="historyList" class="history-list"></div>
+
+        <p id="emptyMessage" class="empty">
+            No workout records available.
+        </p>
+
+    </section>
+
+    <footer>
+        <p>JayTracks © 2026 | Personal Workout Monitor</p>
+        <p>Your workout data is saved on this device.</p>
+    </footer>
+
+</div>
+
+<script src="Workout.js"></script>
+
+</body>
+</html>
