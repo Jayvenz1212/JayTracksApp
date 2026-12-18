@@ -1,8 +1,8 @@
 
 {
-    "name": "JayTracks - Expense Tracker",
+    "name": "JayTracks - Personal Tracker",
     "short_name": "JayTracks",
-    "description": "Daily Allowance and Expense Tracker",
+    "description": "Personal Expenses, Smoking, and Workout Tracker",
     "start_url": "./Expense.html",
     "scope": "./",
     "display": "standalone",
