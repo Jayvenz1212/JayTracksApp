@@ -1,16 +1,26 @@
 
-const CACHE_NAME = "jaytracks-offline-v4";
+const CACHE_NAME = "jaytracks-offline-v7";
 
 const FILES_TO_CACHE = [
+    // EXPENSE TRACKER
     "./Expense.html",
     "./Expenses.css",
     "./Expenses.js",
-    "./manifest.json",
-    "./icon-192.png",
-    "./icon-512.png",
+
+    // SMOKING TRACKER
     "./Smoking.html",
     "./Smoking.css",
     "./Smoking.js",
+
+    // WORKOUT TRACKER
+    "./Workout.html",
+    "./Workout.css",
+    "./Workout.js",
+
+    // PWA FILES
+    "./manifest.json",
+    "./icon-192.png",
+    "./icon-512.png"
 ];
 
 // INSTALL
