@@ -1,24 +1,42 @@
 
-// ===================================
-// JAYTRACKS - LOCAL STORAGE
-// ===================================
+/* =====================================
+   JAYTRACKS - EXPENSE TRACKER
+   ===================================== */
 
 const STORAGE_KEY = "jayTracksDailyHistory";
 
 let history = {};
 
 try {
-    history = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+        history = saved;
+    }
 } catch (error) {
-    history = {};
+    console.error("Could not load expense history:", error);
 }
 
 let selectedDate = getToday();
 let historySearchDate = "";
 
-// ===================================
-// DATE
-// ===================================
+/* =====================================
+   ELEMENTS
+   ===================================== */
+
+const datePicker = document.getElementById("selectedDate");
+
+const budgetForm = document.getElementById("dailyBudgetForm");
+const expenseForm = document.getElementById("expenseForm");
+const savingsForm = document.getElementById("savingsForm");
+
+const expenseList = document.getElementById("expenseList");
+const savingsList = document.getElementById("todaySavingsList");
+const historyList = document.getElementById("historyList");
+
+/* =====================================
+   DATE
+   ===================================== */
 
 function getToday() {
     const today = new Date();
@@ -30,12 +48,24 @@ function getToday() {
     return `${year}-${month}-${day}`;
 }
 
-const datePicker = document.getElementById("selectedDate");
+function formatDate(dateValue) {
+    if (!dateValue) return "";
+
+    const [year, month, day] = dateValue.split("-");
+
+    return new Date(
+        Number(year),
+        Number(month) - 1,
+        Number(day)
+    ).toLocaleDateString("en-PH", {
+        weekday: "short",
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+    });
+}
 
 datePicker.value = selectedDate;
-
-// Future dates are now allowed.
-// No datePicker.max restriction.
 
 datePicker.addEventListener("change", function () {
     if (!this.value) return;
@@ -44,21 +74,9 @@ datePicker.addEventListener("change", function () {
     updateDisplay();
 });
 
-function displaySelectedDate() {
-    const date = new Date(selectedDate + "T00:00:00");
-
-    document.getElementById("currentDate").textContent =
-        date.toLocaleDateString("en-PH", {
-            weekday: "long",
-            year: "numeric",
-            month: "long",
-            day: "numeric"
-        });
-}
-
-// ===================================
-// MONEY FORMAT
-// ===================================
+/* =====================================
+   MONEY
+   ===================================== */
 
 function formatMoney(amount) {
     return Number(amount || 0).toLocaleString("en-PH", {
@@ -67,9 +85,9 @@ function formatMoney(amount) {
     });
 }
 
-// ===================================
-// SAVE DATA TO LOCAL STORAGE
-// ===================================
+/* =====================================
+   STORAGE
+   ===================================== */
 
 function saveHistory() {
     try {
@@ -77,17 +95,22 @@ function saveHistory() {
             STORAGE_KEY,
             JSON.stringify(history)
         );
+
+        return true;
+
     } catch (error) {
+        console.error("Storage error:", error);
         alert("Unable to save data. Browser storage may be full.");
+        return false;
     }
 }
 
-// ===================================
-// DAILY RECORD
-// ===================================
+/* =====================================
+   DAILY RECORD
+   ===================================== */
 
 function createDayRecord(date) {
-    if (!history[date]) {
+    if (!history[date] || typeof history[date] !== "object") {
         history[date] = {
             budget: 0,
             expenses: [],
@@ -95,35 +118,37 @@ function createDayRecord(date) {
         };
     }
 
-    history[date].budget = Number(history[date].budget) || 0;
-    history[date].expenses ||= [];
-    history[date].savings ||= [];
+    const record = history[date];
 
-    return history[date];
+    record.budget = Number(record.budget) || 0;
+    record.expenses = Array.isArray(record.expenses)
+        ? record.expenses
+        : [];
+    record.savings = Array.isArray(record.savings)
+        ? record.savings
+        : [];
+
+    return record;
 }
 
 function getSelectedRecord() {
-    return history[selectedDate] || {
-        budget: 0,
-        expenses: [],
-        savings: []
-    };
+    return createDayRecord(selectedDate);
 }
 
-// ===================================
-// CALCULATIONS
-// ===================================
+/* =====================================
+   CALCULATIONS
+   ===================================== */
 
 function getExpenseTotal(record) {
     return record.expenses.reduce(
-        (total, item) => total + Number(item.amount),
+        (total, item) => total + Number(item.amount || 0),
         0
     );
 }
 
 function getSavingsTotal(record) {
     return record.savings.reduce(
-        (total, item) => total + Number(item.amount),
+        (total, item) => total + Number(item.amount || 0),
         0
     );
 }
@@ -134,56 +159,66 @@ function getRemaining(record) {
         getSavingsTotal(record);
 }
 
-// ===================================
-// SAVE ALLOWANCE
-// ===================================
+/* =====================================
+   ID GENERATOR
+   ===================================== */
 
-document.getElementById("dailyBudgetForm")
-.addEventListener("submit", function (e) {
-    e.preventDefault();
+function createID() {
+    if (window.crypto && crypto.randomUUID) {
+        return crypto.randomUUID();
+    }
 
-    const amount = Number(
-        document.getElementById("dailyBudgetInput").value
-    );
+    return String(Date.now()) + Math.random().toString(16).slice(2);
+}
+
+/* =====================================
+   SAVE ALLOWANCE
+   ===================================== */
+
+budgetForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const input = document.getElementById("dailyBudgetInput");
+    const amount = Number(input.value);
 
     if (!Number.isFinite(amount) || amount < 0) {
         alert("Please enter a valid allowance.");
         return;
     }
 
-    const record = createDayRecord(selectedDate);
+    const record = getSelectedRecord();
 
     const alreadyUsed =
         getExpenseTotal(record) + getSavingsTotal(record);
 
     if (amount < alreadyUsed) {
-        alert("Your new allowance cannot be lower than your existing expenses and savings.");
+        alert("Your allowance cannot be lower than your existing expenses and savings.");
         return;
     }
 
+    const oldBudget = record.budget;
+
     record.budget = amount;
 
-    saveHistory();
+    if (!saveHistory()) {
+        record.budget = oldBudget;
+        return;
+    }
+
     this.reset();
     updateDisplay();
 
     alert("Allowance saved successfully!");
 });
 
-// ===================================
-// ADD EXPENSE
-// ===================================
+/* =====================================
+   ADD EXPENSE
+   ===================================== */
 
-document.getElementById("expenseForm")
-.addEventListener("submit", function (e) {
-    e.preventDefault();
+expenseForm.addEventListener("submit", function (event) {
+    event.preventDefault();
 
-    const record = createDayRecord(selectedDate);
-
-    if (record.budget <= 0) {
-        alert("Please enter your allowance first.");
-        return;
-    }
+    const record = getSelectedRecord();
 
     const name = document.getElementById("expenseName").value.trim();
     const category = document.getElementById("expenseCategory").value;
@@ -191,7 +226,17 @@ document.getElementById("expenseForm")
         document.getElementById("expenseAmount").value
     );
 
-    if (!name || !category || !Number.isFinite(amount) || amount <= 0) {
+    if (record.budget <= 0) {
+        alert("Please enter your allowance first.");
+        return;
+    }
+
+    if (
+        !name ||
+        !category ||
+        !Number.isFinite(amount) ||
+        amount <= 0
+    ) {
         alert("Please enter valid expense details.");
         return;
     }
@@ -201,29 +246,32 @@ document.getElementById("expenseForm")
         return;
     }
 
-    record.expenses.push({
-        id: crypto.randomUUID
-            ? crypto.randomUUID()
-            : String(Date.now()) + Math.random(),
-        name: name,
-        category: category,
-        amount: amount
-    });
+    const expense = {
+        id: createID(),
+        name,
+        category,
+        amount
+    };
 
-    saveHistory();
+    record.expenses.push(expense);
+
+    if (!saveHistory()) {
+        record.expenses.pop();
+        return;
+    }
+
     this.reset();
     updateDisplay();
 });
 
-// ===================================
-// ADD SAVINGS
-// ===================================
+/* =====================================
+   ADD SAVINGS
+   ===================================== */
 
-document.getElementById("savingsForm")
-.addEventListener("submit", function (e) {
-    e.preventDefault();
+savingsForm.addEventListener("submit", function (event) {
+    event.preventDefault();
 
-    const record = createDayRecord(selectedDate);
+    const record = getSelectedRecord();
 
     const amount = Number(
         document.getElementById("savingsAmount").value
@@ -244,86 +292,107 @@ document.getElementById("savingsForm")
         return;
     }
 
-    record.savings.push({
-        id: crypto.randomUUID
-            ? crypto.randomUUID()
-            : String(Date.now()) + Math.random(),
-        amount: amount
-    });
+    const saving = {
+        id: createID(),
+        amount
+    };
 
-    saveHistory();
+    record.savings.push(saving);
+
+    if (!saveHistory()) {
+        record.savings.pop();
+        return;
+    }
+
     this.reset();
     updateDisplay();
 });
 
-// ===================================
-// DELETE EXPENSE
-// ===================================
+/* =====================================
+   DELETE EXPENSE
+   ===================================== */
 
 function deleteExpense(date, id) {
     const record = history[date];
 
     if (!record) return;
 
+    if (!confirm("Delete this expense?")) return;
+
+    const oldExpenses = [...record.expenses];
+
     record.expenses = record.expenses.filter(
         item => item.id !== id
     );
 
-    saveHistory();
+    if (!saveHistory()) {
+        record.expenses = oldExpenses;
+        return;
+    }
+
     updateDisplay();
 }
 
-// ===================================
-// DELETE SAVINGS
-// ===================================
+/* =====================================
+   DELETE SAVINGS
+   ===================================== */
 
 function deleteSaving(date, id) {
     const record = history[date];
 
     if (!record) return;
 
+    if (!confirm("Delete this savings record?")) return;
+
+    const oldSavings = [...record.savings];
+
     record.savings = record.savings.filter(
         item => item.id !== id
     );
 
-    saveHistory();
+    if (!saveHistory()) {
+        record.savings = oldSavings;
+        return;
+    }
+
     updateDisplay();
 }
 
-// ===================================
-// DELETE DAILY HISTORY
-// ===================================
+/* =====================================
+   DELETE DAILY HISTORY
+   ===================================== */
 
 function deleteDayHistory(date) {
     if (!history[date]) return;
 
-    const confirmDelete = confirm(
-        `Delete all records for ${date}?`
-    );
+    if (!confirm(`Delete all records for ${formatDate(date)}?`)) {
+        return;
+    }
 
-    if (!confirmDelete) return;
+    const deletedRecord = history[date];
 
     delete history[date];
 
-    saveHistory();
+    if (!saveHistory()) {
+        history[date] = deletedRecord;
+        return;
+    }
+
     updateDisplay();
 
     alert("Daily history deleted successfully!");
 }
 
-// ===================================
-// DISPLAY EXPENSES
-// ===================================
+/* =====================================
+   DISPLAY EXPENSES
+   ===================================== */
 
 function displayExpenses(record) {
-    const list = document.getElementById("expenseList");
     const empty = document.getElementById("emptyMessage");
 
-    list.innerHTML = "";
+    expenseList.innerHTML = "";
 
-    empty.style.display = record.expenses.length
-        ? "none"
-        : "block";
+    empty.style.display = record.expenses.length ? "none" : "block";
 
     record.expenses.forEach(expense => {
         const item = document.createElement("div");
@@ -338,6 +407,8 @@ function displayExpenses(record) {
         const category = document.createElement("small");
         category.textContent = expense.category;
 
+        details.append(name, category);
+
         const amount = document.createElement("strong");
         amount.textContent = formatMoney(expense.amount);
 
@@ -349,21 +420,21 @@ function displayExpenses(record) {
             deleteExpense(selectedDate, expense.id);
         });
 
-        details.append(name, category);
         item.append(details, amount, remove);
-
-        list.appendChild(item);
+        expenseList.appendChild(item);
     });
 }
 
-// ===================================
-// DISPLAY SAVINGS
-// ===================================
+/* =====================================
+   DISPLAY SAVINGS
+   ===================================== */
 
 function displaySavings(record) {
-    const list = document.getElementById("todaySavingsList");
+    const empty = document.getElementById("emptySavingsMessage");
 
-    list.innerHTML = "";
+    savingsList.innerHTML = "";
+
+    empty.style.display = record.savings.length ? "none" : "block";
 
     record.savings.forEach(saving => {
         const item = document.createElement("div");
@@ -381,18 +452,17 @@ function displaySavings(record) {
         });
 
         item.append(amount, remove);
-        list.appendChild(item);
+        savingsList.appendChild(item);
     });
 }
 
-// ===================================
-// SEARCH HISTORY BY DATE
-// ===================================
+/* =====================================
+   SEARCH HISTORY
+   ===================================== */
 
 document.getElementById("searchHistoryBtn")
 .addEventListener("click", function () {
-    const searchDate =
-        document.getElementById("historySearchDate").value;
+    const searchDate = document.getElementById("historySearchDate").value;
 
     if (!searchDate) {
         alert("Please select a date to search.");
@@ -403,9 +473,9 @@ document.getElementById("searchHistoryBtn")
     displayHistory();
 });
 
-// ===================================
-// SHOW ALL HISTORY
-// ===================================
+/* =====================================
+   SHOW ALL HISTORY
+   ===================================== */
 
 document.getElementById("clearHistorySearch")
 .addEventListener("click", function () {
@@ -416,29 +486,26 @@ document.getElementById("clearHistorySearch")
     displayHistory();
 });
 
-// ===================================
-// DISPLAY HISTORY
-// ===================================
+/* =====================================
+   DISPLAY HISTORY
+   ===================================== */
 
 function displayHistory() {
-    const list = document.getElementById("historyList");
     const empty = document.getElementById("emptyHistory");
     const message = document.getElementById("searchMessage");
 
-    list.innerHTML = "";
+    historyList.innerHTML = "";
 
     let dates = Object.keys(history).sort(
         (a, b) => b.localeCompare(a)
     );
 
     if (historySearchDate) {
-        dates = dates.filter(
-            date => date === historySearchDate
-        );
+        dates = dates.filter(date => date === historySearchDate);
 
         message.textContent = dates.length
-            ? "Showing history for " + historySearchDate
-            : "No history found for " + historySearchDate;
+            ? `Showing history for ${formatDate(historySearchDate)}`
+            : `No history found for ${formatDate(historySearchDate)}.`;
     } else {
         message.textContent = "";
     }
@@ -450,11 +517,12 @@ function displayHistory() {
         : "No history available yet.";
 
     dates.forEach(date => {
-        const record = history[date];
+        const record = createDayRecord(date);
+
         const row = document.createElement("tr");
 
         const values = [
-            date,
+            formatDate(date),
             formatMoney(record.budget),
             formatMoney(getExpenseTotal(record)),
             formatMoney(getSavingsTotal(record)),
@@ -480,13 +548,13 @@ function displayHistory() {
         actionCell.appendChild(deleteButton);
         row.appendChild(actionCell);
 
-        list.appendChild(row);
+        historyList.appendChild(row);
     });
 }
 
-// ===================================
-// CONNECTION STATUS
-// ===================================
+/* =====================================
+   CONNECTION STATUS
+   ===================================== */
 
 function updateConnectionStatus() {
     const status = document.getElementById("connectionStatus");
@@ -503,9 +571,9 @@ function updateConnectionStatus() {
 window.addEventListener("online", updateConnectionStatus);
 window.addEventListener("offline", updateConnectionStatus);
 
-// ===================================
-// UPDATE DASHBOARD
-// ===================================
+/* =====================================
+   UPDATE DASHBOARD
+   ===================================== */
 
 function updateDisplay() {
     const record = getSelectedRecord();
@@ -514,7 +582,8 @@ function updateDisplay() {
     const savings = getSavingsTotal(record);
     const remaining = getRemaining(record);
 
-    displaySelectedDate();
+    document.getElementById("currentDate").textContent =
+        formatDate(selectedDate);
 
     document.getElementById("budgetDisplay").textContent =
         formatMoney(record.budget);
@@ -553,12 +622,16 @@ function updateDisplay() {
     const allRecords = Object.values(history);
 
     const totalSavings = allRecords.reduce(
-        (total, day) => total + getSavingsTotal(day),
+        (total, day) => total + getSavingsTotal({
+            savings: Array.isArray(day.savings) ? day.savings : []
+        }),
         0
     );
 
-    const savingDays = allRecords.filter(
-        day => getSavingsTotal(day) > 0
+    const savingDays = allRecords.filter(day =>
+        getSavingsTotal({
+            savings: Array.isArray(day.savings) ? day.savings : []
+        }) > 0
     ).length;
 
     document.getElementById("totalSavingsDisplay").textContent =
@@ -572,9 +645,9 @@ function updateDisplay() {
     displayHistory();
 }
 
-// ===================================
-// START JAYTRACKS
-// ===================================
+/* =====================================
+   START JAYTRACKS
+   ===================================== */
 
 updateConnectionStatus();
 updateDisplay();
