@@ -18,37 +18,45 @@
 <div class="container">
 
     <header>
-    <h1>🟢 JayTracks</h1>
-    <p>Daily Allowance & Expense Tracker</p>
+        <h1>🟢 JayTracks</h1>
+        <p>Daily Allowance & Expense Tracker</p>
 
-    <span class="offline-status" id="connectionStatus">
-        Checking connection...
-    </span>
+        <span class="offline-status" id="connectionStatus">
+            Checking connection...
+        </span>
 
-    <div class="page-navigation">
-        <a href="Expense.html" class="nav-link active">
-            💰 Daily Expenses
-        </a>
+        <div class="page-navigation">
+            <a href="Expense.html" class="nav-link">
+                💰 Daily Expenses
+            </a>
 
-        <a href="Smoking.html" class="nav-link">
-            🚭 Smoking Tracker
-        </a>
-    </div>
+            <a href="Smoking.html" class="nav-link">
+                🚭 Smoking Tracker
+            </a>
+
+            <a href="Workout.html" class="nav-link">
+                💪 Workout Tracker
+            </a>
+        </div>
     </header>
 
     <!-- SELECT DATE -->
-    <section class="card">  
+    <section class="card">
         <h2>Select Date</h2>
+
         <input type="date" id="selectedDate">
+
         <p id="currentDate"></p>
     </section>
 
     <!-- DAILY ALLOWANCE -->
     <section class="card allowance-card">
         <h2>Daily Allowance</h2>
+
         <p>Enter the allowance you received on the selected date.</p>
 
         <form id="dailyBudgetForm">
+
             <input
                 type="number"
                 id="dailyBudgetInput"
@@ -59,6 +67,7 @@
             >
 
             <button type="submit">Save Allowance</button>
+
         </form>
 
         <h2 id="budgetDisplay">₱0.00</h2>
@@ -97,7 +106,9 @@
             <div id="progressFill"></div>
         </div>
 
-        <p id="budgetMessage">Enter your allowance to begin.</p>
+        <p id="budgetMessage">
+            Enter your allowance to begin.
+        </p>
     </section>
 
     <!-- ADD EXPENSE -->
@@ -110,6 +121,7 @@
                 type="text"
                 id="expenseName"
                 placeholder="What did you buy?"
+                maxlength="100"
                 required
             >
 
@@ -144,6 +156,7 @@
     <!-- SAVINGS -->
     <section class="card">
         <h2>Save Money</h2>
+
         <p>Record how much you actually saved.</p>
 
         <form id="savingsForm">
@@ -178,6 +191,8 @@
         <h3>Savings for Selected Date</h3>
 
         <div id="todaySavingsList"></div>
+
+        <p id="emptySavingsMessage">No savings recorded yet.</p>
     </section>
 
     <!-- DAILY HISTORY -->
@@ -203,7 +218,6 @@
         <div class="table-wrapper">
 
             <table>
-
                 <thead>
                     <tr>
                         <th>Date</th>
@@ -216,7 +230,6 @@
                 </thead>
 
                 <tbody id="historyList"></tbody>
-
             </table>
 
         </div>
