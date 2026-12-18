@@ -170,7 +170,7 @@ button:hover {
     font-size: 15px;
 }
 
-/* FEEDBACK SECTION */
+/* FEEDBACK */
 
 .feedback-description {
     color: #9ca3af;
@@ -270,6 +270,18 @@ button:hover {
     background: #1f2937;
     font-size: 13px;
     line-height: 1.5;
+}
+
+.history-feedback strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.entry-card {
+    padding: 10px;
+    margin-top: 8px;
+    background: #1f2937;
+    border-radius: 7px;
 }
 
 .delete-btn {
