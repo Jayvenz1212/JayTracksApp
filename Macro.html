@@ -12,6 +12,89 @@
 
     <link rel="stylesheet" href="Macro.css">
     <link rel="manifest" href="manifest.json">
+
+    <style>
+        .food-search-results {
+            display: grid;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .food-result {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid #374151;
+            border-radius: 10px;
+            background: #1f2937;
+        }
+
+        .food-result-info {
+            min-width: 0;
+        }
+
+        .food-result-info strong {
+            display: block;
+            overflow-wrap: anywhere;
+        }
+
+        .food-result-info small {
+            display: block;
+            margin-top: 5px;
+            color: #9ca3af;
+        }
+
+        .food-result button,
+        .search-food-button {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 8px;
+            background: #10b981;
+            color: white;
+            cursor: pointer;
+        }
+
+        .food-result button {
+            flex-shrink: 0;
+        }
+
+        .food-result button:hover,
+        .search-food-button:hover {
+            background: #059669;
+        }
+
+        .food-result button:disabled,
+        .search-food-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .food-search-input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #374151;
+            border-radius: 8px;
+            background: #1f2937;
+            color: white;
+        }
+
+        .food-search-message {
+            margin-top: 12px;
+            color: #9ca3af;
+        }
+
+        .food-image {
+            max-width: 180px;
+            max-height: 180px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+    </style>
 </head>
 
 <body>
@@ -63,11 +146,49 @@
 
     </section>
 
+    <!-- FREE FOOD SEARCH -->
+
     <section class="card upload-section">
 
-        <h2>Analyze Your Food</h2>
+        <h2>🔎 Search Food Nutrition</h2>
 
-        <p>Take a picture or select a photo of your meal.</p>
+        <p>Search a food from the free Open Food Facts database.</p>
+
+        <div class="form-group">
+            <label for="foodSearch">Food Name</label>
+
+            <input
+                type="search"
+                id="foodSearch"
+                class="food-search-input"
+                placeholder="Example: Chicken breast"
+            >
+        </div>
+
+        <button
+            type="button"
+            id="searchFoodButton"
+            class="search-food-button"
+        >
+            Search Food
+        </button>
+
+        <p
+            id="foodSearchMessage"
+            class="food-search-message"
+            role="status"
+        ></p>
+
+        <div
+            id="foodSearchResults"
+            class="food-search-results"
+        ></div>
+
+        <hr style="margin: 20px 0; border-color: #374151;">
+
+        <h3>Optional Food Picture</h3>
+
+        <p>You can still attach a photo as a personal reference.</p>
 
         <label for="foodImage" class="upload-button">
             📷 Choose Food Picture
@@ -90,30 +211,45 @@
             >
         </div>
 
-        <button type="button" id="analyzeButton" class="primary-button">
-            Analyze Food
-        </button>
-
-        <p id="analysisStatus" role="status"></p>
-
     </section>
+
+    <!-- FOOD NUTRITION DETAILS -->
 
     <section class="card meal-form">
 
         <h2>Food Nutrition Details</h2>
 
         <p class="hint">
-            Review and correct the estimated nutrition before saving.
+            Review the nutrition information before saving.
         </p>
 
         <div class="form-group">
             <label for="foodName">Food Name</label>
-            <input type="text" id="foodName" placeholder="Example: Chicken and rice">
+            <input
+                type="text"
+                id="foodName"
+                placeholder="Example: Chicken breast"
+            >
         </div>
 
         <div class="form-group">
-            <label for="servingSize">Serving Size</label>
-            <input type="text" id="servingSize" placeholder="Example: 1 plate">
+            <label for="servingGrams">Serving Size (grams)</label>
+            <input
+                type="number"
+                id="servingGrams"
+                min="1"
+                step="1"
+                value="100"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="servingSize">Serving Description</label>
+            <input
+                type="text"
+                id="servingSize"
+                placeholder="Example: 150 g"
+            >
         </div>
 
         <div class="form-group">
@@ -141,6 +277,8 @@
         </button>
 
     </section>
+
+    <!-- MEAL HISTORY -->
 
     <section class="card history-section">
 
