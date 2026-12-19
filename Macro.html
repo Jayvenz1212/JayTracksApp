@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JayTracks - Macro Tracker</title>
+
+    <meta name="theme-color" content="#111827">
+    <meta name="description" content="Personal Macro and Nutrition Tracker">
+
+    <link rel="stylesheet" href="Macro.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <header>
+        <h1>🟢 JayTracks</h1>
+        <p>Macro Nutrition Tracker</p>
+
+        <nav class="page-navigation">
+
+            <a href="Expense.html" class="nav-link">
+                💰 Daily Expenses
+            </a>
+
+            <a href="Smoking.html" class="nav-link">
+                🚭 Smoking Tracker
+            </a>
+
+            <a href="Workout.html" class="nav-link">
+                💪 Workout Tracker
+            </a>
+
+            <a href="Macro.html" class="nav-link active">
+                🥗 Macro Tracker
+            </a>
+
+        </nav>
+    </header>
+
+    <!-- DATE AND NUTRITION SUMMARY -->
+
+    <section class="card date-section">
+
+        <h2>Today's Nutrition</h2>
+
+        <div class="form-group">
+            <label for="mealDate">Select Date</label>
+            <input type="date" id="mealDate">
+        </div>
+
+    </section>
+
+    <!-- MACRO SUMMARY -->
+
+    <section class="summary-grid">
+
+        <div class="summary-card macro-card">
+            <p>Protein</p>
+            <h2 id="totalProtein">0 g</h2>
+        </div>
+
+        <div class="summary-card macro-card">
+            <p>Carbohydrates</p>
+            <h2 id="totalCarbs">0 g</h2>
+        </div>
+
+        <div class="summary-card macro-card">
+            <p>Fat</p>
+            <h2 id="totalFat">0 g</h2>
+        </div>
+
+        <div class="summary-card macro-card">
+            <p>Calories</p>
+            <h2 id="totalCalories">0 kcal</h2>
+        </div>
+
+    </section>
+
+    <!-- FOOD PHOTO ANALYSIS -->
+
+    <section class="card upload-section">
+
+        <h2>Analyze Your Food</h2>
+
+        <p>
+            Take a picture or select a photo of your meal.
+            AI will estimate its nutritional content when connected.
+        </p>
+
+        <label for="foodImage" class="upload-button">
+            📷 Choose Food Picture
+        </label>
+
+        <input
+            type="file"
+            id="foodImage"
+            accept="image/*"
+            capture="environment"
+            hidden
+        >
+
+        <div class="image-preview-container">
+
+            <img
+                id="imagePreview"
+                class="food-image"
+                alt="Food preview"
+                hidden
+            >
+
+        </div>
+
+        <button
+            type="button"
+            id="analyzeButton"
+            class="primary-button"
+        >
+            Analyze Food
+        </button>
+
+        <p id="analysisStatus"></p>
+
+    </section>
+
+    <!-- FOOD DETAILS -->
+
+    <section class="card meal-form">
+
+        <h2>Food Nutrition Details</h2>
+
+        <p class="hint">
+            Review and correct the estimated nutrition before saving.
+        </p>
+
+        <div class="form-group">
+
+            <label for="foodName">Food Name</label>
+
+            <input
+                type="text"
+                id="foodName"
+                placeholder="Example: Chicken and rice"
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="servingSize">Serving Size</label>
+
+            <input
+                type="text"
+                id="servingSize"
+                placeholder="Example: 1 plate"
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="protein">Protein (g)</label>
+
+            <input
+                type="number"
+                id="protein"
+                min="0"
+                step="0.1"
+                placeholder="0"
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="carbs">Carbohydrates (g)</label>
+
+            <input
+                type="number"
+                id="carbs"
+                min="0"
+                step="0.1"
+                placeholder="0"
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="fat">Fat (g)</label>
+
+            <input
+                type="number"
+                id="fat"
+                min="0"
+                step="0.1"
+                placeholder="0"
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="calories">Calories (kcal)</label>
+
+            <input
+                type="number"
+                id="calories"
+                min="0"
+                step="1"
+                placeholder="0"
+            >
+
+        </div>
+
+        <button
+            type="button"
+            id="saveMeal"
+            class="save-btn"
+        >
+            Save Meal
+        </button>
+
+    </section>
+
+    <!-- MEAL HISTORY -->
+
+    <section class="card history-section">
+
+        <h2>Meal History</h2>
+
+        <div class="search-area">
+
+            <label for="historyDate">
+                Search Meal History by Date
+            </label>
+
+            <input type="date" id="historyDate">
+
+            <button
+                type="button"
+                id="clearSearch"
+            >
+                Show All Records
+            </button>
+
+        </div>
+
+        <p id="searchMessage"></p>
+
+        <div id="mealHistory" class="history-list"></div>
+
+        <p id="emptyMessage" class="empty">
+            No meals recorded for this date.
+        </p>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>JayTracks © 2026 | Personal Nutrition Monitor</p>
+        <p>Your meal records are saved on this device.</p>
+    </footer>
+
+</div>
+
+<script src="Macro.js"></script>
+
+</body>
+</html>
