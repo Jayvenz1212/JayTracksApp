@@ -1,13 +1,13 @@
 
 /* =====================================
-   JAYTRACKS - MACRO TRACKER
-   COMPLETE MACRO.JS
+   JAYTRACKS - FREE MACRO TRACKER
+   Open Food Facts API
    ===================================== */
 
 const STORAGE_KEY = "jaytracksMacroMeals";
 
-const AI_API_URL =
-    "https://rapid-dream-462d.jayjunio4.workers.dev/";
+const API_URL =
+    "https://world.openfoodfacts.org/cgi/search.pl";
 
 // =====================================
 // HTML ELEMENTS
@@ -15,11 +15,16 @@ const AI_API_URL =
 
 const foodImage = document.getElementById("foodImage");
 const imagePreview = document.getElementById("imagePreview");
-const analyzeButton = document.getElementById("analyzeButton");
-const analysisStatus = document.getElementById("analysisStatus");
+
+const foodSearch = document.getElementById("foodSearch");
+const searchFoodButton = document.getElementById("searchFoodButton");
+const foodSearchMessage = document.getElementById("foodSearchMessage");
+const foodSearchResults = document.getElementById("foodSearchResults");
 
 const foodName = document.getElementById("foodName");
+const servingGrams = document.getElementById("servingGrams");
 const servingSize = document.getElementById("servingSize");
+
 const protein = document.getElementById("protein");
 const carbs = document.getElementById("carbs");
 const fat = document.getElementById("fat");
@@ -35,24 +40,14 @@ const totalCalories = document.getElementById("totalCalories");
 const historyDate = document.getElementById("historyDate");
 const clearSearchButton = document.getElementById("clearSearch");
 const searchMessage = document.getElementById("searchMessage");
+
 const mealHistory = document.getElementById("mealHistory");
 const emptyMessage = document.getElementById("emptyMessage");
 
 const mealDate = document.getElementById("mealDate");
 
-let selectedImage = null;
 let currentPreviewURL = null;
-
-// =====================================
-// STATUS MESSAGE
-// =====================================
-
-function showStatus(message, type = "info") {
-    if (!analysisStatus) return;
-
-    analysisStatus.textContent = message;
-    analysisStatus.dataset.type = type;
-}
+let selectedFoodNutrition = null;
 
 // =====================================
 // DATE HELPERS
@@ -76,7 +71,7 @@ function formatDate(dateString) {
     });
 }
 
-if (mealDate && !mealDate.value) {
+if (mealDate) {
     mealDate.value = getLocalDate();
 }
 
@@ -106,7 +101,7 @@ function saveMeals(meals) {
 }
 
 // =====================================
-// IMAGE PREVIEW - FIXED
+// IMAGE PREVIEW
 // =====================================
 
 function clearImagePreview() {
@@ -115,28 +110,18 @@ function clearImagePreview() {
         currentPreviewURL = null;
     }
 
-    if (imagePreview) {
-        imagePreview.onload = null;
-        imagePreview.onerror = null;
-        imagePreview.removeAttribute("src");
-        imagePreview.hidden = true;
-        imagePreview.style.display = "none";
-    }
+    imagePreview.removeAttribute("src");
+    imagePreview.hidden = true;
 }
 
-if (foodImage && imagePreview) {
-
+if (foodImage) {
     foodImage.addEventListener("change", function () {
 
-        const file = this.files && this.files[0];
+        const file = this.files?.[0];
 
-        selectedImage = null;
         clearImagePreview();
 
-        if (!file) {
-            showStatus("No picture selected.", "info");
-            return;
-        }
+        if (!file) return;
 
         const allowedTypes = [
             "image/jpeg",
@@ -145,47 +130,21 @@ if (foodImage && imagePreview) {
         ];
 
         if (!allowedTypes.includes(file.type)) {
-            showStatus(
-                "Please select a JPG, PNG, or WEBP picture.",
-                "error"
-            );
-
+            alert("Please choose a JPG, PNG, or WEBP picture.");
             this.value = "";
             return;
         }
 
         if (file.size > 8 * 1024 * 1024) {
-            showStatus(
-                "Please choose an image smaller than 8 MB.",
-                "error"
-            );
-
+            alert("Please choose a picture smaller than 8 MB.");
             this.value = "";
             return;
         }
 
-        selectedImage = file;
-
         currentPreviewURL = URL.createObjectURL(file);
 
-        imagePreview.onload = function () {
+        imagePreview.onload = () => {
             imagePreview.hidden = false;
-            imagePreview.style.display = "block";
-
-            showStatus(
-                "Picture selected successfully. Ready to analyze.",
-                "success"
-            );
-        };
-
-        imagePreview.onerror = function () {
-            clearImagePreview();
-            selectedImage = null;
-
-            showStatus(
-                "Unable to display this picture. Please select another.",
-                "error"
-            );
         };
 
         imagePreview.src = currentPreviewURL;
@@ -193,104 +152,253 @@ if (foodImage && imagePreview) {
 }
 
 // =====================================
-// ANALYZE FOOD IMAGE
+// FOOD SEARCH
 // =====================================
 
-async function analyzeFood() {
+function showSearchMessage(message) {
+    foodSearchMessage.textContent = message;
+}
 
-    if (!selectedImage) {
-        showStatus("Please select a food picture first.", "error");
+async function searchFood() {
+
+    const query = foodSearch.value.trim();
+
+    if (!query) {
+        showSearchMessage("Please enter a food name.");
         return;
     }
 
-    const formData = new FormData();
-    formData.append("image", selectedImage);
+    searchFoodButton.disabled = true;
+    searchFoodButton.textContent = "Searching...";
 
-    analyzeButton.disabled = true;
-    analyzeButton.textContent = "Analyzing...";
+    foodSearchResults.innerHTML = "";
 
-    showStatus(
-        "Analyzing your food picture. Please wait...",
-        "info"
-    );
+    showSearchMessage("Searching the food database...");
 
     try {
 
-        const response = await fetch(AI_API_URL, {
-            method: "POST",
-            body: formData
+        const params = new URLSearchParams({
+            search_terms: query,
+            search_simple: "1",
+            action: "process",
+            json: "1",
+            page_size: "20",
+            fields: "product_name,brands,quantity,nutriments,code"
         });
 
-        let data;
-
-        try {
-            data = await response.json();
-        } catch {
-            throw new Error("The server returned an invalid response.");
-        }
+        const response = await fetch(
+            `${API_URL}?${params.toString()}`
+        );
 
         if (!response.ok) {
-            throw new Error(data.error || "Food analysis failed.");
+            throw new Error("Unable to connect to the food database.");
         }
 
-        const nutrition = {
-            foodName: String(data.foodName || ""),
-            servingSize: String(data.servingSize || ""),
-            protein: Number(data.protein),
-            carbs: Number(data.carbs),
-            fat: Number(data.fat),
-            calories: Number(data.calories)
-        };
+        const data = await response.json();
 
-        const values = [
-            nutrition.protein,
-            nutrition.carbs,
-            nutrition.fat,
-            nutrition.calories
-        ];
+        const products = Array.isArray(data.products)
+            ? data.products
+            : [];
 
-        if (
-            !nutrition.foodName ||
-            !nutrition.servingSize ||
-            values.some(value =>
-                !Number.isFinite(value) || value < 0
-            )
-        ) {
-            throw new Error(
-                "The AI returned invalid nutrition information."
+        const validProducts = products.filter(product => {
+
+            const nutrients = product.nutriments || {};
+
+            return (
+                product.product_name &&
+                hasNutrient(nutrients, "proteins") &&
+                hasNutrient(nutrients, "carbohydrates") &&
+                hasNutrient(nutrients, "fat")
             );
+        });
+
+        if (validProducts.length === 0) {
+            showSearchMessage(
+                "No matching foods with complete nutrition information. Try another search."
+            );
+
+            return;
         }
 
-        foodName.value = nutrition.foodName;
-        servingSize.value = nutrition.servingSize;
-        protein.value = nutrition.protein;
-        carbs.value = nutrition.carbs;
-        fat.value = nutrition.fat;
-        calories.value = nutrition.calories;
-
-        showStatus(
-            "Analysis complete! Review the estimates before saving.",
-            "success"
+        showSearchMessage(
+            `Found ${validProducts.length} matching foods. Select one below.`
         );
+
+        validProducts.forEach(product => {
+            createFoodResult(product);
+        });
 
     } catch (error) {
 
-        console.error("Food analysis error:", error);
+        console.error("Food search error:", error);
 
-        showStatus(
-            error.message || "Unable to analyze the food picture.",
-            "error"
+        showSearchMessage(
+            "Food search failed. Check your internet connection and try again."
         );
 
     } finally {
 
-        analyzeButton.disabled = false;
-        analyzeButton.textContent = "Analyze Food";
+        searchFoodButton.disabled = false;
+        searchFoodButton.textContent = "Search Food";
     }
 }
 
-if (analyzeButton) {
-    analyzeButton.addEventListener("click", analyzeFood);
+if (searchFoodButton) {
+    searchFoodButton.addEventListener("click", searchFood);
+}
+
+if (foodSearch) {
+    foodSearch.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            searchFood();
+        }
+    });
+}
+
+// =====================================
+// NUTRITION HELPERS
+// =====================================
+
+function hasNutrient(nutrients, name) {
+
+    const value = nutrients[`${name}_100g`];
+
+    return (
+        value !== undefined &&
+        value !== null &&
+        Number.isFinite(Number(value))
+    );
+}
+
+function getCalories(nutrients) {
+
+    const kcal = Number(nutrients["energy-kcal_100g"]);
+
+    if (Number.isFinite(kcal) && kcal >= 0) {
+        return kcal;
+    }
+
+    const energy = Number(nutrients["energy_100g"]);
+
+    if (Number.isFinite(energy) && energy >= 0) {
+        return energy / 4.184;
+    }
+
+    return 0;
+}
+
+function getProductNutrition(product) {
+
+    const nutrients = product.nutriments || {};
+
+    return {
+        protein: Number(nutrients.proteins_100g),
+        carbs: Number(nutrients.carbohydrates_100g),
+        fat: Number(nutrients.fat_100g),
+        calories: getCalories(nutrients)
+    };
+}
+
+// =====================================
+// DISPLAY FOOD RESULTS
+// =====================================
+
+function createFoodResult(product) {
+
+    const card = document.createElement("div");
+    card.className = "food-result";
+
+    const info = document.createElement("div");
+    info.className = "food-result-info";
+
+    const title = document.createElement("strong");
+    title.textContent = product.product_name;
+
+    const brand = document.createElement("small");
+
+    brand.textContent =
+        product.brands || "Food database entry";
+
+    info.append(title, brand);
+
+    const selectButton = document.createElement("button");
+
+    selectButton.type = "button";
+    selectButton.textContent = "Select";
+
+    selectButton.addEventListener("click", () => {
+        selectFood(product);
+    });
+
+    card.append(info, selectButton);
+
+    foodSearchResults.appendChild(card);
+}
+
+// =====================================
+// SELECT FOOD
+// =====================================
+
+function selectFood(product) {
+
+    selectedFoodNutrition = getProductNutrition(product);
+
+    foodName.value = product.product_name;
+
+    servingGrams.value = 100;
+
+    servingSize.value = "100 g";
+
+    calculateNutrition();
+
+    showSearchMessage(
+        `Selected: ${product.product_name}. Adjust your serving size below.`
+    );
+
+    document.querySelector(".meal-form")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+// =====================================
+// CALCULATE NUTRITION
+// =====================================
+
+function calculateNutrition() {
+
+    if (!selectedFoodNutrition) return;
+
+    const grams = Number(servingGrams.value);
+
+    if (!Number.isFinite(grams) || grams <= 0) {
+        return;
+    }
+
+    const multiplier = grams / 100;
+
+    protein.value = (
+        selectedFoodNutrition.protein * multiplier
+    ).toFixed(1);
+
+    carbs.value = (
+        selectedFoodNutrition.carbs * multiplier
+    ).toFixed(1);
+
+    fat.value = (
+        selectedFoodNutrition.fat * multiplier
+    ).toFixed(1);
+
+    calories.value = Math.round(
+        selectedFoodNutrition.calories * multiplier
+    );
+
+    servingSize.value = `${grams} g`;
+}
+
+if (servingGrams) {
+
+    servingGrams.addEventListener("input", calculateNutrition);
 }
 
 // =====================================
@@ -320,7 +428,7 @@ function saveMeal() {
         return;
     }
 
-    const nutritionValues = [
+    const values = [
         proteinValue,
         carbsValue,
         fatValue,
@@ -328,7 +436,7 @@ function saveMeal() {
     ];
 
     if (
-        nutritionValues.some(value =>
+        values.some(value =>
             !Number.isFinite(value) || value < 0
         )
     ) {
@@ -377,23 +485,26 @@ if (saveMealButton) {
 function clearMealForm() {
 
     foodName.value = "";
+    servingGrams.value = "100";
     servingSize.value = "";
+
     protein.value = "";
     carbs.value = "";
     fat.value = "";
     calories.value = "";
 
+    foodSearch.value = "";
+    foodSearchResults.innerHTML = "";
+
     if (foodImage) {
         foodImage.value = "";
     }
 
-    selectedImage = null;
     clearImagePreview();
 
-    showStatus(
-        "Meal saved. You can analyze another picture.",
-        "success"
-    );
+    selectedFoodNutrition = null;
+
+    showSearchMessage("");
 }
 
 // =====================================
@@ -492,6 +603,7 @@ function renderHistory() {
         });
 
         card.append(details, deleteButton);
+
         mealHistory.appendChild(card);
     });
 }
@@ -520,28 +632,31 @@ function deleteMeal(id) {
 // SEARCH HISTORY
 // =====================================
 
-historyDate.addEventListener("change", () => {
-    renderHistory();
-});
+if (historyDate) {
+    historyDate.addEventListener("change", renderHistory);
+}
 
 // =====================================
 // SHOW ALL RECORDS
 // =====================================
 
-clearSearchButton.addEventListener("click", () => {
+if (clearSearchButton) {
 
-    historyDate.value = "";
+    clearSearchButton.addEventListener("click", () => {
 
-    renderHistory();
-});
+        historyDate.value = "";
+
+        renderHistory();
+    });
+}
 
 // =====================================
 // UPDATE WHEN DATE CHANGES
 // =====================================
 
-mealDate.addEventListener("change", () => {
-    updateDashboard();
-});
+if (mealDate) {
+    mealDate.addEventListener("change", updateDashboard);
+}
 
 // =====================================
 // INITIALIZE
