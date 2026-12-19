@@ -1,7 +1,6 @@
 
 /* =====================================
    JAYTRACKS - MACRO TRACKER
-   MATCHING WORKOUT TRACKER DESIGN
    ===================================== */
 
 * {
@@ -70,7 +69,7 @@ header p {
     border-color: #16a34a;
 }
 
-/* MAIN SECTIONS */
+/* SECTIONS */
 
 section {
     background: #1f2937;
@@ -87,43 +86,6 @@ section h2 {
 section > p {
     color: #9ca3af;
     margin-bottom: 12px;
-}
-
-/* DATE */
-
-.date-section input {
-    margin-bottom: 0;
-}
-
-/* SUMMARY */
-
-.summary-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-    margin-bottom: 20px;
-    background: transparent;
-    padding: 0;
-    border: none;
-}
-
-.macro-card {
-    background: #1f2937;
-    border: 1px solid #374151;
-    padding: 20px;
-    border-radius: 12px;
-}
-
-.macro-card p {
-    color: #9ca3af;
-    margin-bottom: 10px;
-    font-size: 14px;
-}
-
-.macro-card h2 {
-    color: #4ade80;
-    font-size: 22px;
-    overflow-wrap: anywhere;
 }
 
 /* FORM */
@@ -156,55 +118,102 @@ input[type="date"] {
     color-scheme: dark;
 }
 
-/* FOOD UPLOAD */
+/* SUMMARY */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.macro-card {
+    background: #1f2937;
+    border: 1px solid #374151;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.macro-card p {
+    color: #9ca3af;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.macro-card h2 {
+    color: #4ade80;
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+/* UPLOAD */
 
 .upload-section {
     text-align: center;
 }
 
-.upload-section p {
+.upload-section > p {
     color: #9ca3af;
-    margin-bottom: 12px;
 }
 
 .upload-button {
     display: inline-block;
     padding: 12px 18px;
-    background: #1f2937;
-    color: #9ca3af;
+    background: #111827;
+    color: #f9fafb;
     border: 1px solid #374151;
     border-radius: 8px;
     cursor: pointer;
     font-weight: bold;
-    transition: 0.2s;
     margin-top: 10px;
 }
 
 .upload-button:hover {
     background: #16a34a;
-    color: white;
     border-color: #16a34a;
 }
+
+/* IMAGE PREVIEW */
 
 .image-preview-container {
     display: flex;
     justify-content: center;
-    margin: 15px 0;
+    align-items: center;
+    margin: 18px 0;
+    min-height: 0;
 }
 
 #imagePreview {
-    width: 150px;
-    height: 120px;
+    display: block;
+    width: 180px;
+    height: 150px;
+    max-width: 100%;
     object-fit: contain;
-    background: white;
+    background: #111827;
     border: 1px solid #374151;
-    border-radius: 8px;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+#imagePreview[hidden] {
+    display: none;
 }
 
 #analysisStatus {
-    color: #4ade80;
     font-size: 13px;
     margin-top: 12px;
+}
+
+#analysisStatus[data-type="success"] {
+    color: #4ade80;
+}
+
+#analysisStatus[data-type="error"] {
+    color: #f87171;
+}
+
+#analysisStatus[data-type="info"] {
+    color: #9ca3af;
 }
 
 /* HINT */
@@ -244,47 +253,66 @@ button:disabled {
     font-size: 15px;
 }
 
+.save-btn {
+    width: 100%;
+}
+
 /* HISTORY */
 
-#mealHistory {
+.history-list {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-.meal-item {
+.meal-history-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
     background: #111827;
     border: 1px solid #374151;
     padding: 18px;
     border-radius: 10px;
 }
 
-.meal-item h3 {
-    color: #4ade80;
-    margin-bottom: 12px;
+.meal-details {
+    min-width: 0;
 }
 
-.meal-item p {
+.meal-details h3 {
+    color: #4ade80;
+    margin-bottom: 10px;
+}
+
+.meal-details p {
     color: #d1d5db;
-    margin-bottom: 9px;
+    margin-bottom: 8px;
     font-size: 14px;
     overflow-wrap: anywhere;
 }
 
-/* DELETE */
-
-.delete-button {
+.delete-meal {
     background: #dc2626;
-    margin-top: 12px;
+    flex-shrink: 0;
 }
 
-.delete-button:hover {
+.delete-meal:hover {
     background: #b91c1c;
 }
 
-/* EMPTY MESSAGE */
+/* SEARCH */
 
-#emptyMessage {
+.search-area {
+    margin-bottom: 15px;
+}
+
+#searchMessage {
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+.empty {
     color: #9ca3af;
     text-align: center;
     padding: 25px;
@@ -297,6 +325,10 @@ footer {
     padding: 20px;
     color: #6b7280;
     font-size: 13px;
+}
+
+footer p {
+    margin-bottom: 6px;
 }
 
 /* MOBILE */
@@ -330,21 +362,18 @@ footer {
         font-size: 18px;
     }
 
-    .navigation {
-        flex-direction: column;
-    }
-
     .nav-link {
         width: 100%;
         text-align: center;
     }
 
-    section {
-        padding: 15px;
+    .meal-history-card {
+        align-items: flex-start;
+        flex-direction: column;
     }
 
     #imagePreview {
-        width: 125px;
-        height: 100px;
+        width: 150px;
+        height: 125px;
     }
 }
