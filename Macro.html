@@ -8,310 +8,200 @@
     <title>JayTracks - Macro Tracker</title>
 
     <meta name="theme-color" content="#111827">
-    <meta name="description" content="Personal Macro and Nutrition Tracker">
+    <meta name="description" content="JayTracks Macro and Meal Tracker">
 
     <link rel="stylesheet" href="Macro.css">
     <link rel="manifest" href="manifest.json">
-
-    <style>
-        .food-search-results {
-            display: grid;
-            gap: 10px;
-            margin-top: 15px;
-        }
-
-        .food-result {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 12px;
-            border: 1px solid #374151;
-            border-radius: 10px;
-            background: #1f2937;
-        }
-
-        .food-result-info {
-            min-width: 0;
-        }
-
-        .food-result-info strong {
-            display: block;
-            overflow-wrap: anywhere;
-        }
-
-        .food-result-info small {
-            display: block;
-            margin-top: 5px;
-            color: #9ca3af;
-        }
-
-        .food-result button,
-        .search-food-button {
-            padding: 10px 14px;
-            border: none;
-            border-radius: 8px;
-            background: #10b981;
-            color: white;
-            cursor: pointer;
-        }
-
-        .food-result button {
-            flex-shrink: 0;
-        }
-
-        .food-result button:hover,
-        .search-food-button:hover {
-            background: #059669;
-        }
-
-        .food-result button:disabled,
-        .search-food-button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        .food-search-input {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            border: 1px solid #374151;
-            border-radius: 8px;
-            background: #1f2937;
-            color: white;
-        }
-
-        .food-search-message {
-            margin-top: 12px;
-            color: #9ca3af;
-        }
-
-        .food-image {
-            max-width: 180px;
-            max-height: 180px;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            border-radius: 10px;
-        }
-    </style>
 </head>
 
 <body>
+<main class="container">
 
-<div class="container">
-
-    <header>
-        <h1>🟢 JayTracks</h1>
-        <p>Macro Nutrition Tracker</p>
-
-        <nav class="page-navigation">
-            <a href="Expense.html" class="nav-link">💰 Daily Expenses</a>
-            <a href="Smoking.html" class="nav-link">🚭 Smoking Tracker</a>
-            <a href="Workout.html" class="nav-link">💪 Workout Tracker</a>
-            <a href="Macro.html" class="nav-link active">🥗 Macro Tracker</a>
-        </nav>
+    <header class="page-header">
+        <div class="brand-label">JAYTRACKS</div>
+        <h1>Macro Tracker</h1>
+        <p>Record your meals and view their estimated nutrition.</p>
     </header>
 
-    <section class="card date-section">
-        <h2>Today's Nutrition</h2>
+    <!-- DAILY SUMMARY -->
+    <section class="panel">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">YOUR NUTRITION</span>
+                <h2>Daily Summary</h2>
+            </div>
+        </div>
 
-        <div class="form-group">
-            <label for="mealDate">Select Date</label>
-            <input type="date" id="mealDate">
+        <label for="selectedDate">Select Date</label>
+        <input type="date" id="selectedDate">
+
+        <div class="summary-grid">
+            <div class="summary-card">
+                <span>Calories</span>
+                <strong id="totalCalories">0</strong>
+                <small>kcal</small>
+            </div>
+
+            <div class="summary-card">
+                <span>Protein</span>
+                <strong id="totalProtein">0</strong>
+                <small>grams</small>
+            </div>
+
+            <div class="summary-card">
+                <span>Carbs</span>
+                <strong id="totalCarbs">0</strong>
+                <small>grams</small>
+            </div>
+
+            <div class="summary-card">
+                <span>Fat</span>
+                <strong id="totalFat">0</strong>
+                <small>grams</small>
+            </div>
         </div>
     </section>
 
-    <section class="summary-grid">
-
-        <div class="summary-card macro-card">
-            <p>Protein</p>
-            <h2><span id="totalProtein">0</span> g</h2>
+    <!-- CREATE MEAL -->
+    <section class="panel">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">MEAL BUILDER</span>
+                <h2>Create a Meal</h2>
+            </div>
         </div>
 
-        <div class="summary-card macro-card">
-            <p>Carbohydrates</p>
-            <h2><span id="totalCarbs">0</span> g</h2>
-        </div>
+        <p class="helper-text">
+            Search for each food, enter its weight, and add it to your meal.
+        </p>
 
-        <div class="summary-card macro-card">
-            <p>Fat</p>
-            <h2><span id="totalFat">0</span> g</h2>
-        </div>
-
-        <div class="summary-card macro-card">
-            <p>Calories</p>
-            <h2><span id="totalCalories">0</span> kcal</h2>
-        </div>
-
-    </section>
-
-    <!-- FREE FOOD SEARCH -->
-
-    <section class="card upload-section">
-
-        <h2>🔎 Search Food Nutrition</h2>
-
-        <p>Search a food from the free Open Food Facts database.</p>
-
-        <div class="form-group">
-            <label for="foodSearch">Food Name</label>
+        <div class="search-area">
+            <label for="foodSearch">Search Food</label>
 
             <input
                 type="search"
                 id="foodSearch"
-                class="food-search-input"
-                placeholder="Example: Chicken breast"
+                placeholder="Search rice, chicken, egg..."
+                autocomplete="off"
             >
+
+            <div id="foodResults" class="food-results"></div>
         </div>
 
-        <button
-            type="button"
-            id="searchFoodButton"
-            class="search-food-button"
-        >
-            Search Food
-        </button>
+        <!-- SELECTED FOOD -->
+        <div id="foodSelection" class="food-selection" hidden>
+            <h3 id="selectedFoodName">Selected Food</h3>
 
-        <p
-            id="foodSearchMessage"
-            class="food-search-message"
-            role="status"
-        ></p>
+            <p id="selectedFoodInfo" class="helper-text"></p>
 
-        <div
-            id="foodSearchResults"
-            class="food-search-results"
-        ></div>
+            <label for="servingSize">Food Weight (grams)</label>
 
-        <hr style="margin: 20px 0; border-color: #374151;">
-
-        <h3>Optional Food Picture</h3>
-
-        <p>You can still attach a photo as a personal reference.</p>
-
-        <label for="foodImage" class="upload-button">
-            📷 Choose Food Picture
-        </label>
-
-        <input
-            type="file"
-            id="foodImage"
-            accept="image/jpeg,image/png,image/webp"
-            capture="environment"
-            hidden
-        >
-
-        <div class="image-preview-container">
-            <img
-                id="imagePreview"
-                class="food-image"
-                alt="Selected food photo"
-                hidden
-            >
-        </div>
-
-    </section>
-
-    <!-- FOOD NUTRITION DETAILS -->
-
-    <section class="card meal-form">
-
-        <h2>Food Nutrition Details</h2>
-
-        <p class="hint">
-            Review the nutrition information before saving.
-        </p>
-
-        <div class="form-group">
-            <label for="foodName">Food Name</label>
-            <input
-                type="text"
-                id="foodName"
-                placeholder="Example: Chicken breast"
-            >
-        </div>
-
-        <div class="form-group">
-            <label for="servingGrams">Serving Size (grams)</label>
             <input
                 type="number"
-                id="servingGrams"
+                id="servingSize"
                 min="1"
                 step="1"
                 value="100"
             >
+
+            <button type="button" id="addFoodBtn" class="primary-button full-button">
+                Add Food to Meal
+            </button>
         </div>
 
-        <div class="form-group">
-            <label for="servingSize">Serving Description</label>
-            <input
-                type="text"
-                id="servingSize"
-                placeholder="Example: 150 g"
-            >
+        <!-- CURRENT MEAL -->
+        <div class="current-meal">
+            <div class="meal-heading">
+                <h3>Your Meal Items</h3>
+                <span id="itemCount">0 items</span>
+            </div>
+
+            <div id="mealItems">
+                <p class="empty">No food added yet.</p>
+            </div>
         </div>
 
-        <div class="form-group">
-            <label for="protein">Protein (g)</label>
-            <input type="number" id="protein" min="0" step="0.1" placeholder="0">
+        <!-- MEAL TOTALS -->
+        <div class="meal-total">
+            <div class="meal-total-heading">
+                <h3>Meal Nutrition Total</h3>
+                <span id="totalWeight">0 g</span>
+            </div>
+
+            <div class="nutrition-grid">
+                <div>
+                    <span>Calories</span>
+                    <strong id="mealCalories">0</strong>
+                    <small>kcal</small>
+                </div>
+
+                <div>
+                    <span>Protein</span>
+                    <strong id="mealProtein">0</strong>
+                    <small>g</small>
+                </div>
+
+                <div>
+                    <span>Carbs</span>
+                    <strong id="mealCarbs">0</strong>
+                    <small>g</small>
+                </div>
+
+                <div>
+                    <span>Fat</span>
+                    <strong id="mealFat">0</strong>
+                    <small>g</small>
+                </div>
+            </div>
         </div>
 
-        <div class="form-group">
-            <label for="carbs">Carbohydrates (g)</label>
-            <input type="number" id="carbs" min="0" step="0.1" placeholder="0">
-        </div>
-
-        <div class="form-group">
-            <label for="fat">Fat (g)</label>
-            <input type="number" id="fat" min="0" step="0.1" placeholder="0">
-        </div>
-
-        <div class="form-group">
-            <label for="calories">Calories (kcal)</label>
-            <input type="number" id="calories" min="0" step="1" placeholder="0">
-        </div>
-
-        <button type="button" id="saveMeal" class="save-btn">
-            Save Meal
+        <button type="button" id="saveMealBtn" class="primary-button full-button save-button">
+            Save Complete Meal
         </button>
 
+        <p id="statusMessage" role="status" aria-live="polite"></p>
     </section>
 
     <!-- MEAL HISTORY -->
+    <section class="panel">
+        <div class="history-header">
+            <div>
+                <span class="eyebrow">SAVED RECORDS</span>
+                <h2>Meal History</h2>
+                <p class="helper-text">
+                    Find your saved meals by selecting a date.
+                </p>
+            </div>
+        </div>
 
-    <section class="card history-section">
-
-        <h2>Meal History</h2>
-
-        <div class="search-area">
+        <div class="history-search">
             <label for="historyDate">Search Meal History by Date</label>
 
             <input type="date" id="historyDate">
 
-            <button type="button" id="clearSearch">
-                Show All Records
+            <button
+                type="button"
+                id="clearHistorySearch"
+                class="secondary-button full-button"
+            >
+                Show All Meal History
             </button>
         </div>
 
-        <p id="searchMessage"></p>
+        <p id="historyResultCount" class="helper-text"></p>
 
-        <div id="mealHistory" class="history-list"></div>
-
-        <p id="emptyMessage" class="empty">
-            No meals recorded.
-        </p>
-
+        <div id="mealHistory">
+            <p class="empty">No meals recorded yet.</p>
+        </div>
     </section>
 
     <footer>
-        <p>JayTracks © 2026 | Personal Nutrition Monitor</p>
-        <p>Your meal records are saved on this device.</p>
+        <p>JayTracks Macro Tracker</p>
+        <p>Nutrition values are estimates and may vary by preparation and brand.</p>
     </footer>
 
-</div>
+</main>
 
 <script src="Macro.js"></script>
-
 </body>
 </html>
