@@ -1,183 +1,67 @@
 
 // =====================================
 // JAYTRACKS - WORKOUT TRACKER
-// 4 DAYS PER WEEK
-// 2 SETS PER EXERCISE
+// COMPLETE WORKOUT.JS
 // =====================================
 
 const STORAGE_KEY = "jaytracksWorkoutRecords";
-
-const IMAGE_DATA_URL =
-    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json";
-
-const IMAGE_BASE_URL =
-    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
 
 // =====================================
 // WORKOUT SCHEDULE
 // =====================================
 
-const workouts = {
-
-    // MONDAY - UPPER BODY A
-
-    upperA: {
-        name: "Monday - Upper Body A",
+const workoutSchedule = {
+    Monday: {
+        name: "Upper Body A",
         exercises: [
-            {
-                name: "Chest Press Machine",
-                sets: 2,
-                reps: "8-12",
-                description: "Push the handles forward with controlled movement.",
-                searchTerms: ["machine bench press", "chest press"]
-            },
-            {
-                name: "Lat Pulldown",
-                sets: 2,
-                reps: "8-12",
-                description: "Pull the bar toward your upper chest without swinging.",
-                searchTerms: ["lat pulldown", "wide grip pulldown"]
-            },
-            {
-                name: "Seated Cable Row",
-                sets: 2,
-                reps: "8-12",
-                description: "Pull the handle toward your torso while keeping your back steady.",
-                searchTerms: ["seated cable row", "seated row"]
-            },
-            {
-                name: "Biceps Curl",
-                sets: 2,
-                reps: "8-12",
-                description: "Curl the handles or dumbbells without swinging your body.",
-                searchTerms: ["dumbbell curl", "cable biceps curl", "barbell curl"]
-            },
-            {
-                name: "Triceps Extension",
-                sets: 2,
-                reps: "8-12",
-                description: "Extend your arms using controlled movement while keeping your elbows steady.",
-                searchTerms: ["triceps extension", "cable triceps extension", "overhead triceps extension"]
-            }
+            { name: "Chest Press Machine", reps: "8-12" },
+            { name: "Lat Pulldown", reps: "8-12" },
+            { name: "Seated Cable Row", reps: "8-12" },
+            { name: "Biceps Curl", reps: "8-12" },
+            { name: "Triceps Extension", reps: "8-12" }
         ]
     },
 
-    // TUESDAY - LOWER BODY A
-
-    lowerA: {
-        name: "Tuesday - Lower Body A",
+    Tuesday: {
+        name: "Lower Body A",
         exercises: [
-            {
-                name: "Squat",
-                sets: 2,
-                reps: "8-12",
-                description: "Lower your hips with control while keeping your feet stable.",
-                searchTerms: ["barbell squat", "bodyweight squat", "squat"]
-            },
-            {
-                name: "Leg Extension",
-                sets: 2,
-                reps: "8-12",
-                description: "Extend your knees smoothly using the machine.",
-                searchTerms: ["leg extension"]
-            },
-            {
-                name: "Seated Leg Curl",
-                sets: 2,
-                reps: "8-12",
-                description: "Bring the padded lever down using a controlled movement.",
-                searchTerms: ["seated leg curl", "leg curl"]
-            },
-            {
-                name: "Calf Raise",
-                sets: 2,
-                reps: "10-12",
-                description: "Raise your heels slowly, then lower them with control.",
-                searchTerms: ["standing calf raise", "seated calf raise", "calf raise"]
-            }
+            { name: "Squat", reps: "8-12" },
+            { name: "Leg Extension", reps: "8-12" },
+            { name: "Seated Leg Curl", reps: "8-12" },
+            { name: "Calf Raise", reps: "10-12" }
         ]
     },
 
-    // THURSDAY - UPPER BODY B
-
-    upperB: {
-        name: "Thursday - Upper Body B",
+    Thursday: {
+        name: "Upper Body B",
         exercises: [
-            {
-                name: "Chest Press Machine",
-                sets: 2,
-                reps: "8-12",
-                description: "Push the handles forward with controlled movement.",
-                searchTerms: ["machine bench press", "chest press"]
-            },
-            {
-                name: "Seated Cable Row",
-                sets: 2,
-                reps: "8-12",
-                description: "Pull the handle toward your torso while keeping your back steady.",
-                searchTerms: ["seated cable row", "seated row"]
-            },
-            {
-                name: "Shoulder Press Machine",
-                sets: 2,
-                reps: "8-12",
-                description: "Press the handles upward without forcing your shoulders.",
-                searchTerms: ["machine shoulder press", "shoulder press"]
-            },
-            {
-                name: "Biceps Curl",
-                sets: 2,
-                reps: "8-12",
-                description: "Curl the handles or dumbbells without swinging your body.",
-                searchTerms: ["dumbbell curl", "cable biceps curl", "barbell curl"]
-            },
-            {
-                name: "Triceps Pushdown",
-                sets: 2,
-                reps: "8-12",
-                description: "Push the cable handle down while keeping your elbows close to your sides.",
-                searchTerms: ["triceps pushdown", "cable pushdown"]
-            }
+            { name: "Chest Press Machine", reps: "8-12" },
+            { name: "Seated Cable Row", reps: "8-12" },
+            { name: "Shoulder Press Machine", reps: "8-12" },
+            { name: "Biceps Curl", reps: "8-12" },
+            { name: "Triceps Pushdown", reps: "8-12" }
         ]
     },
 
-    // SATURDAY - LOWER BODY B
-
-    lowerB: {
-        name: "Saturday - Lower Body B",
+    Saturday: {
+        name: "Lower Body B",
         exercises: [
-            {
-                name: "Leg Press",
-                sets: 2,
-                reps: "8-12",
-                description: "Press the platform smoothly. Avoid locking your knees.",
-                searchTerms: ["leg press"]
-            },
-            {
-                name: "Seated Leg Curl",
-                sets: 2,
-                reps: "8-12",
-                description: "Bring the padded lever down using a controlled movement.",
-                searchTerms: ["seated leg curl", "leg curl"]
-            },
-            {
-                name: "Leg Extension",
-                sets: 2,
-                reps: "8-12",
-                description: "Extend your knees smoothly using the machine.",
-                searchTerms: ["leg extension"]
-            },
-            {
-                name: "Calf Raise",
-                sets: 2,
-                reps: "10-12",
-                description: "Raise your heels slowly, then lower them with control.",
-                searchTerms: ["standing calf raise", "seated calf raise", "calf raise"]
-            }
+            { name: "Leg Press", reps: "8-12" },
+            { name: "Seated Leg Curl", reps: "8-12" },
+            { name: "Leg Extension", reps: "8-12" },
+            { name: "Calf Raise", reps: "10-12" }
         ]
     }
-
 };
+
+// =====================================
+// EXERCISE IMAGE DATABASE
+// =====================================
+
+const EXERCISE_DATABASE_URL =
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json";
+
+let exerciseDatabase = [];
 
 // =====================================
 // ELEMENTS
@@ -185,49 +69,28 @@ const workouts = {
 
 const workoutDate = document.getElementById("workoutDate");
 const workoutType = document.getElementById("workoutType");
-const exerciseContainer = document.getElementById("exerciseContainer");
-const saveWorkoutButton = document.getElementById("saveWorkout");
 
-const progressFill = document.getElementById("progressFill");
+const exerciseContainer = document.getElementById("exerciseContainer");
+
 const progressText = document.getElementById("progressText");
+const progressFill = document.getElementById("progressFill");
 const setProgress = document.getElementById("setProgress");
 
+const saveWorkoutButton = document.getElementById("saveWorkout");
+
+const totalWorkoutsElement = document.getElementById("totalWorkouts");
+const totalSetsElement = document.getElementById("totalSets");
+const totalExercisesElement = document.getElementById("totalExercises");
+const monthlyWorkoutsElement = document.getElementById("monthlyWorkouts");
+
 const searchDate = document.getElementById("searchDate");
+const clearSearchButton = document.getElementById("clearSearch");
+const searchMessage = document.getElementById("searchMessage");
 const historyList = document.getElementById("historyList");
 const emptyMessage = document.getElementById("emptyMessage");
-const searchMessage = document.getElementById("searchMessage");
-const clearSearch = document.getElementById("clearSearch");
 
 // =====================================
-// DATE
-// =====================================
-
-function getToday() {
-    const now = new Date();
-
-    return now.getFullYear() + "-" +
-        String(now.getMonth() + 1).padStart(2, "0") + "-" +
-        String(now.getDate()).padStart(2, "0");
-}
-
-workoutDate.value = getToday();
-
-// Automatically select the scheduled workout day
-function getWorkoutDay(dateString) {
-    const date = new Date(dateString + "T12:00:00");
-
-    const days = {
-        1: "upperA",
-        2: "lowerA",
-        4: "upperB",
-        6: "lowerB"
-    };
-
-    return days[date.getDay()] || "upperA";
-}
-
-// =====================================
-// LOAD RECORDS
+// LOAD AND SAVE RECORDS
 // =====================================
 
 function loadRecords() {
@@ -237,130 +100,118 @@ function loadRecords() {
         );
 
         return Array.isArray(saved) ? saved : [];
-
     } catch (error) {
+        console.error("Unable to load workout records:", error);
         return [];
     }
 }
 
-let workoutRecords = loadRecords();
-
-// =====================================
-// SAVE RECORDS
-// =====================================
-
-function saveRecords() {
-    try {
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(workoutRecords)
-        );
-
-        return true;
-
-    } catch (error) {
-        alert("Unable to save workout records. Browser storage may be full.");
-        return false;
-    }
+function saveRecords(records) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
 }
 
 // =====================================
-// FIND EXISTING WORKOUT
+// DATE HELPERS
 // =====================================
 
-function findWorkout(date, day) {
-    return workoutRecords.find(record =>
-        record.date === date &&
-        record.day === day
-    );
+function getLocalDate(date = new Date()) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+function getDayName(dateString) {
+    const date = new Date(`${dateString}T12:00:00`);
+
+    return date.toLocaleDateString("en-US", {
+        weekday: "long"
+    });
+}
+
+function formatDate(dateString) {
+    const date = new Date(`${dateString}T12:00:00`);
+
+    return date.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    });
 }
 
 // =====================================
-// EXERCISE GUIDE IMAGES
+// INITIALIZE DATE
 // =====================================
 
-let exerciseDatabase = null;
+if (workoutDate) {
+    workoutDate.value = getLocalDate();
+}
+
+// =====================================
+// LOAD EXERCISE DATABASE
+// =====================================
 
 async function loadExerciseDatabase() {
-
-    if (exerciseDatabase) {
-        return exerciseDatabase;
-    }
-
     try {
-        const response = await fetch(IMAGE_DATA_URL);
+        const response = await fetch(EXERCISE_DATABASE_URL);
 
         if (!response.ok) {
-            throw new Error("Exercise database unavailable.");
+            throw new Error("Exercise database could not be loaded.");
         }
 
         exerciseDatabase = await response.json();
 
-        return exerciseDatabase;
-
+        renderWorkout();
     } catch (error) {
-        console.warn("Exercise guide images could not load:", error);
-        return null;
+        console.error("Exercise database error:", error);
+
+        exerciseDatabase = [];
+        renderWorkout();
     }
 }
 
-function normalizeName(value) {
-    return String(value || "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]/g, "");
-}
+// =====================================
+// FIND EXERCISE IMAGE
+// =====================================
 
-async function findExerciseImage(exercise) {
-
-    const database = await loadExerciseDatabase();
-
-    if (!database || !Array.isArray(database)) {
+function findExerciseImage(exerciseName) {
+    if (!Array.isArray(exerciseDatabase)) {
         return null;
     }
 
-    const terms = [
-        exercise.name,
-        ...(exercise.searchTerms || [])
-    ].map(normalizeName);
+    const searchName = exerciseName.toLowerCase();
 
-    let bestMatch = null;
-    let bestScore = 0;
+    const match = exerciseDatabase.find(exercise => {
+        const name = (exercise.name || "").toLowerCase();
 
-    database.forEach(item => {
+        return name === searchName;
+    }) || exerciseDatabase.find(exercise => {
+        const name = (exercise.name || "").toLowerCase();
 
-        if (!item.name || !Array.isArray(item.images) || !item.images.length) {
-            return;
-        }
-
-        const candidate = normalizeName(item.name);
-
-        let score = 0;
-
-        terms.forEach(term => {
-
-            if (!term) return;
-
-            if (candidate === term) {
-                score += 100;
-            } else if (
-                candidate.includes(term) ||
-                term.includes(candidate)
-            ) {
-                score += 20;
-            }
-        });
-
-        if (score > bestScore) {
-            bestScore = score;
-            bestMatch = item;
-        }
+        return name.includes(searchName) ||
+               searchName.includes(name);
     });
 
-    if (!bestMatch || bestScore < 20) {
+    if (!match || !Array.isArray(match.images) || !match.images.length) {
         return null;
     }
 
-    return IMAGE_BASE_URL + bestMatch.images[0];
+    return match.images[0];
+}
+
+// =====================================
+// GET SELECTED WORKOUT
+// =====================================
+
+function getSelectedWorkout() {
+    if (!workoutDate || !workoutDate.value) {
+        return null;
+    }
+
+    const day = getDayName(workoutDate.value);
+
+    return workoutSchedule[day] || null;
 }
 
 // =====================================
@@ -368,153 +219,180 @@ async function findExerciseImage(exercise) {
 // =====================================
 
 function renderWorkout() {
+    if (!exerciseContainer || !workoutDate || !workoutType) {
+        return;
+    }
 
-    const date = workoutDate.value;
-    const day = workoutType.value;
-    const workout = workouts[day];
+    const workout = getSelectedWorkout();
 
-    if (!workout) return;
+    exerciseContainer.innerHTML = "";
 
-    const savedWorkout = findWorkout(date, day);
+    if (!workout) {
+        workoutType.textContent = "Rest Day";
 
-    exerciseContainer.replaceChildren();
+        exerciseContainer.innerHTML = `
+            <div class="empty-state">
+                <h3>No scheduled workout</h3>
+                <p>Your selected date is a rest day.</p>
+            </div>
+        `;
+
+        updateProgress();
+        return;
+    }
+
+    workoutType.textContent = workout.name;
+
+    const records = loadRecords();
+
+    const existingRecord = records.find(record =>
+        record.date === workoutDate.value
+    );
 
     workout.exercises.forEach((exercise, exerciseIndex) => {
-
-        const savedExercise = savedWorkout?.exercises?.find(
-            item => item.name === exercise.name
+        const savedExercise = existingRecord?.exercises?.find(item =>
+            item.name === exercise.name
         );
+
+        const image = findExerciseImage(exercise.name);
+
+        const imageHTML = image
+            ? `
+                <img
+                    src="https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/${image}"
+                    alt="${exercise.name}"
+                    class="exercise-image"
+                    loading="lazy"
+                >
+            `
+            : `
+                <div class="exercise-image-placeholder">
+                    No image available
+                </div>
+            `;
 
         const exerciseCard = document.createElement("div");
+
         exerciseCard.className = "exercise-card";
 
-        const heading = document.createElement("h3");
-        heading.textContent = exercise.name;
+        exerciseCard.innerHTML = `
+            <div class="exercise-guide">
+                ${imageHTML}
+            </div>
 
-        // IMAGE
+            <div class="exercise-details">
+                <h3>${exercise.name}</h3>
+                <p>Target repetitions: ${exercise.reps}</p>
 
-        const imageWrapper = document.createElement("div");
-        imageWrapper.className = "exercise-image-wrapper";
+                <div class="set-list">
+                    ${[1, 2].map(setNumber => {
+                        const savedSet = savedExercise?.sets?.find(set =>
+                            Number(set.setNumber) === setNumber
+                        );
 
-        const image = document.createElement("img");
-        image.className = "exercise-image";
-        image.alt = exercise.name + " exercise demonstration";
-        image.loading = "lazy";
+                        return `
+                            <div class="set-row">
+                                <span>Set ${setNumber}</span>
 
-        const imageStatus = document.createElement("p");
-        imageStatus.className = "image-status";
-        imageStatus.textContent = "Loading exercise guide...";
+                                <label>
+                                    Weight
+                                    <input
+                                        type="number"
+                                        class="weight-input"
+                                        min="0"
+                                        step="0.5"
+                                        placeholder="kg"
+                                        value="${savedSet?.weight ?? ""}"
+                                        data-exercise="${exerciseIndex}"
+                                        data-set="${setNumber}"
+                                        data-field="weight"
+                                    >
+                                </label>
 
-        imageWrapper.append(image, imageStatus);
+                                <label>
+                                    Reps
+                                    <input
+                                        type="number"
+                                        class="reps-input"
+                                        min="0"
+                                        step="1"
+                                        placeholder="Reps"
+                                        value="${savedSet?.reps ?? ""}"
+                                        data-exercise="${exerciseIndex}"
+                                        data-set="${setNumber}"
+                                        data-field="reps"
+                                    >
+                                </label>
 
-        findExerciseImage(exercise).then(imageUrl => {
-
-            if (!imageWrapper.isConnected) return;
-
-            if (imageUrl) {
-
-                image.src = imageUrl;
-
-                image.onload = () => {
-                    imageStatus.textContent = "";
-                };
-
-                image.onerror = () => {
-                    imageStatus.textContent = "Guide picture unavailable.";
-                    image.style.display = "none";
-                };
-
-            } else {
-
-                imageStatus.textContent =
-                    "Guide picture unavailable. Check your internet connection.";
-
-                image.style.display = "none";
-            }
-        });
-
-        // EXERCISE INFORMATION
-
-        const info = document.createElement("p");
-        info.className = "exercise-info";
-
-        info.textContent =
-            exercise.sets + " Sets | Suggested reps: " + exercise.reps;
-
-        const description = document.createElement("p");
-        description.className = "exercise-description";
-        description.textContent = exercise.description;
-
-        // SET HEADINGS
-
-        const setHeading = document.createElement("div");
-        setHeading.className = "set-heading";
-
-        ["Set", "Weight (kg)", "Reps", "Done"].forEach(text => {
-
-            const item = document.createElement("span");
-            item.textContent = text;
-
-            setHeading.appendChild(item);
-        });
-
-        exerciseCard.append(
-            heading,
-            imageWrapper,
-            info,
-            description,
-            setHeading
-        );
-
-        // SET ROWS
-
-        for (let i = 0; i < exercise.sets; i++) {
-
-            const savedSet = savedExercise?.sets?.[i] || {};
-
-            const row = document.createElement("div");
-            row.className = "set-row";
-
-            const number = document.createElement("span");
-            number.className = "set-number";
-            number.textContent = "Set " + (i + 1);
-
-            const weight = document.createElement("input");
-            weight.type = "number";
-            weight.min = "0";
-            weight.step = "0.5";
-            weight.placeholder = "kg";
-            weight.className = "weight-input";
-            weight.value = savedSet.weight ?? "";
-
-            const reps = document.createElement("input");
-            reps.type = "number";
-            reps.min = "0";
-            reps.step = "1";
-            reps.placeholder = "Reps";
-            reps.className = "reps-input";
-            reps.value = savedSet.reps ?? "";
-
-            const checkWrapper = document.createElement("label");
-            checkWrapper.className = "set-check";
-
-            const checkbox = document.createElement("input");
-            checkbox.type = "checkbox";
-            checkbox.className = "done-input";
-            checkbox.checked = savedSet.done === true;
-
-            checkWrapper.appendChild(checkbox);
-
-            row.append(number, weight, reps, checkWrapper);
-            exerciseCard.appendChild(row);
-
-            checkbox.addEventListener("change", updateProgress);
-        }
+                                <label class="set-complete">
+                                    <input
+                                        type="checkbox"
+                                        class="set-checkbox"
+                                        data-exercise="${exerciseIndex}"
+                                        data-set="${setNumber}"
+                                        ${savedSet?.completed ? "checked" : ""}
+                                    >
+                                    Done
+                                </label>
+                            </div>
+                        `;
+                    }).join("")}
+                </div>
+            </div>
+        `;
 
         exerciseContainer.appendChild(exerciseCard);
     });
 
+    exerciseContainer.querySelectorAll(
+        "input"
+    ).forEach(input => {
+        input.addEventListener("input", updateProgress);
+        input.addEventListener("change", updateProgress);
+    });
+
     updateProgress();
+}
+
+// =====================================
+// COLLECT CURRENT EXERCISES
+// =====================================
+
+function collectExercises() {
+    const workout = getSelectedWorkout();
+
+    if (!workout) {
+        return [];
+    }
+
+    return workout.exercises.map((exercise, exerciseIndex) => {
+        const sets = [1, 2].map(setNumber => {
+            const weightInput = exerciseContainer.querySelector(
+                `[data-exercise="${exerciseIndex}"][data-set="${setNumber}"][data-field="weight"]`
+            );
+
+            const repsInput = exerciseContainer.querySelector(
+                `[data-exercise="${exerciseIndex}"][data-set="${setNumber}"][data-field="reps"]`
+            );
+
+            const checkbox = exerciseContainer.querySelector(
+                `.set-checkbox[data-exercise="${exerciseIndex}"][data-set="${setNumber}"]`
+            );
+
+            return {
+                setNumber,
+                weight: weightInput?.value || "",
+                reps: repsInput?.value || "",
+                completed: checkbox?.checked || false
+            };
+        });
+
+        return {
+            name: exercise.name,
+            targetReps: exercise.reps,
+            sets
+        };
+    });
 }
 
 // =====================================
@@ -522,102 +400,35 @@ function renderWorkout() {
 // =====================================
 
 function updateProgress() {
+    if (!exerciseContainer) {
+        return;
+    }
 
-    const checkboxes =
-        exerciseContainer.querySelectorAll(".done-input");
+    const checkboxes = exerciseContainer.querySelectorAll(
+        ".set-checkbox"
+    );
 
     const total = checkboxes.length;
 
-    const completed = Array.from(checkboxes)
-        .filter(checkbox => checkbox.checked).length;
+    const completed = exerciseContainer.querySelectorAll(
+        ".set-checkbox:checked"
+    ).length;
 
     const percentage = total > 0
         ? Math.round((completed / total) * 100)
         : 0;
 
-    progressFill.style.width = percentage + "%";
-    progressText.textContent = percentage + "%";
+    if (progressText) {
+        progressText.textContent = `${percentage}%`;
+    }
 
-    setProgress.textContent =
-        completed + " of " + total + " sets completed";
-}
+    if (progressFill) {
+        progressFill.style.width = `${percentage}%`;
+    }
 
-// =====================================
-// COLLECT WORKOUT DATA
-// =====================================
-
-function collectWorkout() {
-
-    const date = workoutDate.value;
-    const day = workoutType.value;
-    const workout = workouts[day];
-
-    const exerciseCards =
-        exerciseContainer.querySelectorAll(".exercise-card");
-
-    let completedSets = 0;
-    let totalSets = 0;
-
-    const exercises = [];
-
-    exerciseCards.forEach((card, exerciseIndex) => {
-
-        const exercise = workout.exercises[exerciseIndex];
-
-        const rows = card.querySelectorAll(".set-row");
-
-        const sets = [];
-
-        rows.forEach(row => {
-
-            const weightInput = row.querySelector(".weight-input");
-            const repsInput = row.querySelector(".reps-input");
-            const doneInput = row.querySelector(".done-input");
-
-            const weight = weightInput.value.trim();
-            const reps = repsInput.value.trim();
-            const done = doneInput.checked;
-
-            if (
-                (weight !== "" &&
-                    (!Number.isFinite(Number(weight)) ||
-                    Number(weight) < 0)) ||
-                (reps !== "" &&
-                    (!Number.isSafeInteger(Number(reps)) ||
-                    Number(reps) < 0))
-            ) {
-                throw new Error("Please enter valid weight and reps.");
-            }
-
-            if (done && (weight === "" || reps === "")) {
-                throw new Error(
-                    "Enter weight and reps before checking a completed set."
-                );
-            }
-
-            sets.push({ weight, reps, done });
-
-            totalSets++;
-
-            if (done) completedSets++;
-        });
-
-        exercises.push({
-            name: exercise.name,
-            sets
-        });
-    });
-
-    return {
-        id: date + "_" + day,
-        date,
-        day,
-        workoutName: workout.name,
-        exercises,
-        completedSets,
-        totalSets,
-        updatedAt: new Date().toISOString()
-    };
+    if (setProgress) {
+        setProgress.textContent = `${completed} / ${total} sets completed`;
+    }
 }
 
 // =====================================
@@ -625,265 +436,265 @@ function collectWorkout() {
 // =====================================
 
 function saveWorkout() {
-
-    if (!workoutDate.value) {
+    if (!workoutDate || !workoutDate.value) {
         alert("Please select a workout date.");
         return;
     }
 
-    let newRecord;
+    const workout = getSelectedWorkout();
 
-    try {
-        newRecord = collectWorkout();
-    } catch (error) {
-        alert(error.message);
+    if (!workout) {
+        alert("There is no scheduled workout for this date.");
         return;
     }
 
-    const existingIndex = workoutRecords.findIndex(record =>
-        record.date === newRecord.date &&
-        record.day === newRecord.day
+    const exercises = collectExercises();
+
+    const completedSets = exercises.reduce((total, exercise) => {
+        return total + exercise.sets.filter(set => set.completed).length;
+    }, 0);
+
+    if (completedSets === 0) {
+        alert("Please complete at least one set before saving.");
+        return;
+    }
+
+    const records = loadRecords();
+
+    const record = {
+        date: workoutDate.value,
+        workoutName: workout.name,
+        day: getDayName(workoutDate.value),
+        exercises,
+        completedSets,
+        updatedAt: new Date().toISOString()
+    };
+
+    const existingIndex = records.findIndex(item =>
+        item.date === workoutDate.value
     );
 
-    const oldRecords = [...workoutRecords];
-
-    if (existingIndex !== -1) {
-        workoutRecords[existingIndex] = newRecord;
+    if (existingIndex >= 0) {
+        records[existingIndex] = record;
     } else {
-        workoutRecords.push(newRecord);
+        records.push(record);
     }
 
-    if (!saveRecords()) {
-        workoutRecords = oldRecords;
-        return;
-    }
+    records.sort((a, b) => b.date.localeCompare(a.date));
 
-    updateSummary();
-    displayHistory();
+    saveRecords(records);
 
-    alert(
-        "Workout saved successfully!\n\n" +
-        "Workout: " + newRecord.workoutName + "\n" +
-        "Date: " + newRecord.date + "\n" +
-        "Completed sets: " + newRecord.completedSets +
-        " / " + newRecord.totalSets
-    );
+    updateDashboard();
+    renderHistory();
+
+    alert("Workout saved successfully!");
 }
 
 // =====================================
-// SUMMARY
+// DASHBOARD SUMMARY
 // =====================================
 
-function updateSummary() {
+function updateDashboard() {
+    const records = loadRecords();
 
-    const totalWorkouts = workoutRecords.length;
+    const totalWorkouts = records.length;
 
-    const totalSets = workoutRecords.reduce(
-        (total, record) =>
-            total + Number(record.completedSets || 0),
-        0
-    );
+    const totalSets = records.reduce((total, record) => {
+        return total + (record.completedSets || 0);
+    }, 0);
 
-    const totalExercises = workoutRecords.reduce(
-        (total, record) =>
-            total + (record.exercises || []).filter(exercise =>
-                exercise.sets?.some(set => set.done)
-            ).length,
-        0
-    );
+    const totalExercises = records.reduce((total, record) => {
+        return total + (record.exercises || []).filter(exercise =>
+            exercise.sets?.some(set => set.completed)
+        ).length;
+    }, 0);
 
-    const currentMonth = getToday().slice(0, 7);
+    const currentMonth = getLocalDate().slice(0, 7);
 
-    const monthlyWorkouts = workoutRecords.filter(record =>
+    const monthlyWorkouts = records.filter(record =>
         record.date?.startsWith(currentMonth)
     ).length;
 
-    document.getElementById("totalWorkouts").textContent =
-        totalWorkouts;
+    if (totalWorkoutsElement) {
+        totalWorkoutsElement.textContent = totalWorkouts;
+    }
 
-    document.getElementById("totalSets").textContent =
-        totalSets;
+    if (totalSetsElement) {
+        totalSetsElement.textContent = totalSets;
+    }
 
-    document.getElementById("totalExercises").textContent =
-        totalExercises;
+    if (totalExercisesElement) {
+        totalExercisesElement.textContent = totalExercises;
+    }
 
-    document.getElementById("monthlyWorkouts").textContent =
-        monthlyWorkouts;
+    if (monthlyWorkoutsElement) {
+        monthlyWorkoutsElement.textContent = monthlyWorkouts;
+    }
 }
 
 // =====================================
-// DISPLAY HISTORY
+// RENDER WORKOUT HISTORY
 // =====================================
 
-function displayHistory() {
-
-    historyList.replaceChildren();
-
-    let records = [...workoutRecords];
-
-    const selectedDate = searchDate.value;
-
-    if (selectedDate) {
-
-        records = records.filter(record =>
-            record.date === selectedDate
-        );
-
-        searchMessage.textContent =
-            "Search results for: " + selectedDate;
-
-    } else {
-
-        searchMessage.textContent = "";
+function renderHistory() {
+    if (!historyList) {
+        return;
     }
 
-    records.sort((a, b) =>
-        b.date.localeCompare(a.date)
-    );
+    const records = loadRecords();
 
-    emptyMessage.style.display =
-        records.length === 0 ? "block" : "none";
+    const selectedSearchDate = searchDate?.value || "";
 
-    records.forEach(record => {
+    const filteredRecords = selectedSearchDate
+        ? records.filter(record => record.date === selectedSearchDate)
+        : records;
 
-        const card = document.createElement("div");
-        card.className = "history-card";
+    historyList.innerHTML = "";
 
-        const heading = document.createElement("h3");
+    if (searchMessage) {
+        searchMessage.textContent = selectedSearchDate
+            ? `Showing workout records for ${formatDate(selectedSearchDate)}`
+            : "Showing all workout records";
+    }
 
-        heading.textContent =
-            record.workoutName + " - " + record.date;
+    if (emptyMessage) {
+        emptyMessage.style.display =
+            filteredRecords.length === 0 ? "block" : "none";
+    }
 
-        const completed = document.createElement("p");
-        completed.className = "history-completed";
+    filteredRecords.forEach(record => {
+        const completedSets = record.completedSets || 0;
 
-        completed.textContent =
-            "Completed Sets: " +
-            record.completedSets + " / " + record.totalSets;
+        const completedExercises = (record.exercises || []).filter(
+            exercise => exercise.sets?.some(set => set.completed)
+        ).length;
 
-        card.append(heading, completed);
+        const historyCard = document.createElement("div");
 
-        (record.exercises || []).forEach(exercise => {
+        historyCard.className = "history-card";
 
-            const exerciseCard = document.createElement("div");
-            exerciseCard.className = "history-exercise";
+        historyCard.innerHTML = `
+            <div class="history-details">
+                <h3>${record.workoutName || "Workout"}</h3>
+                <p>${formatDate(record.date)}</p>
+                <p>${record.day || ""}</p>
 
-            const exerciseHeading = document.createElement("h4");
-            exerciseHeading.textContent = exercise.name;
+                <div class="history-stats">
+                    <span>${completedExercises} exercises</span>
+                    <span>${completedSets} sets completed</span>
+                </div>
+            </div>
 
-            exerciseCard.appendChild(exerciseHeading);
+            <button
+                class="delete-workout"
+                data-date="${record.date}"
+                type="button"
+            >
+                Delete
+            </button>
+        `;
 
-            (exercise.sets || []).forEach((set, index) => {
+        historyList.appendChild(historyCard);
+    });
 
-                const detail = document.createElement("p");
-
-                detail.textContent =
-                    "Set " + (index + 1) +
-                    " | Weight: " + (set.weight || "Not entered") + " kg" +
-                    " | Reps: " + (set.reps || "Not entered") +
-                    " | " + (set.done ? "Completed" : "Not completed");
-
-                exerciseCard.appendChild(detail);
-            });
-
-            card.appendChild(exerciseCard);
+    historyList.querySelectorAll(".delete-workout").forEach(button => {
+        button.addEventListener("click", () => {
+            deleteWorkout(button.dataset.date);
         });
-
-        const deleteButton = document.createElement("button");
-        deleteButton.className = "delete-btn";
-        deleteButton.textContent = "Delete Workout";
-
-        deleteButton.addEventListener("click", () => {
-            deleteWorkout(record.id);
-        });
-
-        card.appendChild(deleteButton);
-
-        historyList.appendChild(card);
     });
 }
 
 // =====================================
-// DELETE WORKOUT
+// DELETE WORKOUT RECORD
 // =====================================
 
-function deleteWorkout(id) {
-
-    if (!confirm("Are you sure you want to delete this workout?")) {
-        return;
-    }
-
-    const oldRecords = workoutRecords;
-
-    workoutRecords = workoutRecords.filter(
-        record => record.id !== id
+function deleteWorkout(date) {
+    const confirmed = confirm(
+        `Delete the workout record for ${formatDate(date)}?`
     );
 
-    if (!saveRecords()) {
-        workoutRecords = oldRecords;
+    if (!confirmed) {
         return;
     }
 
-    updateSummary();
-    displayHistory();
-    renderWorkout();
+    const records = loadRecords();
 
-    alert("Workout deleted successfully!");
+    const updatedRecords = records.filter(record =>
+        record.date !== date
+    );
+
+    saveRecords(updatedRecords);
+
+    updateDashboard();
+    renderHistory();
+
+    if (workoutDate?.value === date) {
+        renderWorkout();
+    }
+
+    alert("Workout record deleted.");
 }
 
 // =====================================
-// EVENTS
+// SEARCH HISTORY
 // =====================================
 
-workoutDate.addEventListener("change", () => {
+if (searchDate) {
+    searchDate.addEventListener("change", renderHistory);
+}
 
-    if (!workoutDate.value) return;
+if (clearSearchButton) {
+    clearSearchButton.addEventListener("click", () => {
+        if (searchDate) {
+            searchDate.value = "";
+        }
 
-    workoutType.value = getWorkoutDay(workoutDate.value);
-
-    renderWorkout();
-});
-
-workoutType.addEventListener("change", renderWorkout);
-
-saveWorkoutButton.addEventListener("click", saveWorkout);
-
-searchDate.addEventListener("change", displayHistory);
-
-clearSearch.addEventListener("click", () => {
-
-    searchDate.value = "";
-
-    displayHistory();
-});
+        renderHistory();
+    });
+}
 
 // =====================================
-// INITIALIZE
+// DATE CHANGE
 // =====================================
 
-workoutType.value = getWorkoutDay(workoutDate.value);
+if (workoutDate) {
+    workoutDate.addEventListener("change", renderWorkout);
+}
 
-renderWorkout();
-updateSummary();
-displayHistory();
+// =====================================
+// SAVE BUTTON
+// =====================================
+
+if (saveWorkoutButton) {
+    saveWorkoutButton.addEventListener("click", saveWorkout);
+}
+
+// =====================================
+// INITIALIZE WORKOUT TRACKER
+// =====================================
+
+updateDashboard();
+renderHistory();
+loadExerciseDatabase();
 
 // =====================================
 // SERVICE WORKER
 // =====================================
 
 if ("serviceWorker" in navigator) {
-
     window.addEventListener("load", () => {
-
         navigator.serviceWorker.register("./sw.js")
+            .then(registration => {
+                console.log(
+                    "JayTracks service worker registered:",
+                    registration.scope
+                );
+            })
             .catch(error => {
-
                 console.error(
-                    "Service Worker registration failed:",
+                    "Service worker registration failed:",
                     error
                 );
-
             });
-
     });
 }
