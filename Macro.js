@@ -1,7 +1,7 @@
 
 /* =====================================
    JAYTRACKS - MACRO TRACKER
-   DATE-ONLY MEAL HISTORY SEARCH
+   MEAL HISTORY + SHARED DATE SYNC
    ===================================== */
 
 const STORAGE_KEY = "jaytracksMacroMeals";
@@ -117,6 +117,8 @@ let meals = loadMeals();
 let selectedFood = null;
 let currentMealItems = [];
 
+let lastSelectedDate = "";
+
 
 /* =====================================
    STORAGE
@@ -124,8 +126,12 @@ let currentMealItems = [];
 
 function loadMeals() {
     try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        const saved = JSON.parse(
+            localStorage.getItem(STORAGE_KEY)
+        );
+
         return Array.isArray(saved) ? saved : [];
+
     } catch (error) {
         console.error("Loading error:", error);
         return [];
@@ -133,7 +139,10 @@ function loadMeals() {
 }
 
 function saveMealsToStorage() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(meals));
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(meals)
+    );
 }
 
 
@@ -152,6 +161,8 @@ function getLocalDate() {
 }
 
 selectedDate.value = getLocalDate();
+
+lastSelectedDate = selectedDate.value;
 
 
 /* =====================================
@@ -192,6 +203,7 @@ foodSearch.addEventListener("input", function () {
         foodResults.innerHTML = `
             <p class="empty">Food not found. Try another search.</p>
         `;
+
         return;
     }
 
@@ -203,6 +215,7 @@ foodSearch.addEventListener("input", function () {
 
         button.innerHTML = `
             <strong>${escapeHTML(food.name)}</strong>
+
             <small>
                 ${food.calories} kcal per 100g
                 | Protein ${food.protein}g
@@ -226,10 +239,12 @@ function chooseFood(food) {
     selectedFood = food;
 
     selectedFoodName.textContent = food.name;
+
     selectedFoodInfo.textContent =
         `Estimated nutrition per 100g: ${food.calories} kcal.`;
 
     servingSize.value = 100;
+
     foodSelection.hidden = false;
 
     foodResults.innerHTML = "";
@@ -240,13 +255,18 @@ function chooseFood(food) {
 
 
 /* =====================================
-   CALCULATE FOOD NUTRITION
+   GENERATE ID
    ===================================== */
 
 function createId() {
     return Date.now().toString() +
         Math.random().toString(16).slice(2);
 }
+
+
+/* =====================================
+   CALCULATE FOOD NUTRITION
+   ===================================== */
 
 function calculateFoodNutrition(food, grams) {
     const multiplier = grams / 100;
@@ -269,14 +289,18 @@ function calculateFoodNutrition(food, grams) {
 
 addFoodBtn.addEventListener("click", function () {
     if (!selectedFood) {
-        statusMessage.textContent = "Please select a food first.";
+        statusMessage.textContent =
+            "Please select a food first.";
+
         return;
     }
 
     const grams = Number(servingSize.value);
 
     if (!Number.isFinite(grams) || grams <= 0) {
-        statusMessage.textContent = "Please enter a valid food weight.";
+        statusMessage.textContent =
+            "Please enter a valid food weight.";
+
         return;
     }
 
@@ -288,10 +312,12 @@ addFoodBtn.addEventListener("click", function () {
 
     foodSearch.value = "";
     foodResults.innerHTML = "";
+
     foodSelection.hidden = true;
     selectedFood = null;
 
-    statusMessage.textContent = "Food added to your meal.";
+    statusMessage.textContent =
+        "Food added to your meal.";
 });
 
 
@@ -308,6 +334,7 @@ function getMealTotals() {
         total.fat += Number(item.fat) || 0;
 
         return total;
+
     }, {
         weight: 0,
         calories: 0,
@@ -330,12 +357,15 @@ function renderCurrentMeal() {
         mealItemsContainer.innerHTML = `
             <p class="empty">No food added yet.</p>
         `;
+
     } else {
         mealItemsContainer.innerHTML =
             currentMealItems.map(item => `
                 <article class="meal-item">
+
                     <div class="meal-item-info">
                         <h4>${escapeHTML(item.foodName)}</h4>
+
                         <p>
                             Calories: ${item.calories} kcal<br>
                             Protein: ${item.protein}g<br>
@@ -345,7 +375,10 @@ function renderCurrentMeal() {
                     </div>
 
                     <div class="meal-item-controls">
-                        <label for="grams-${escapeHTML(item.id)}">Weight (g)</label>
+
+                        <label for="grams-${escapeHTML(item.id)}">
+                            Weight (g)
+                        </label>
 
                         <input
                             type="number"
@@ -364,7 +397,9 @@ function renderCurrentMeal() {
                         >
                             Remove
                         </button>
+
                     </div>
+
                 </article>
             `).join("");
     }
@@ -378,18 +413,25 @@ function renderCurrentMeal() {
    ===================================== */
 
 mealItemsContainer.addEventListener("change", function (event) {
-    if (!event.target.classList.contains("item-weight-input")) return;
+    if (!event.target.classList.contains("item-weight-input")) {
+        return;
+    }
 
     const itemId = event.target.dataset.itemId;
     const grams = Number(event.target.value);
 
     if (!Number.isFinite(grams) || grams <= 0) {
-        statusMessage.textContent = "Please enter a valid weight.";
+        statusMessage.textContent =
+            "Please enter a valid weight.";
+
         renderCurrentMeal();
         return;
     }
 
-    const item = currentMealItems.find(food => food.id === itemId);
+    const item = currentMealItems.find(
+        food => food.id === itemId
+    );
+
     if (!item) return;
 
     const databaseFood = foodDatabase.find(
@@ -398,7 +440,10 @@ mealItemsContainer.addEventListener("change", function (event) {
 
     if (!databaseFood) return;
 
-    const updatedItem = calculateFoodNutrition(databaseFood, grams);
+    const updatedItem = calculateFoodNutrition(
+        databaseFood,
+        grams
+    );
 
     item.servingSize = updatedItem.servingSize;
     item.protein = updatedItem.protein;
@@ -408,7 +453,8 @@ mealItemsContainer.addEventListener("change", function (event) {
 
     renderCurrentMeal();
 
-    statusMessage.textContent = "Food weight updated.";
+    statusMessage.textContent =
+        "Food weight updated.";
 });
 
 
@@ -418,6 +464,7 @@ mealItemsContainer.addEventListener("change", function (event) {
 
 mealItemsContainer.addEventListener("click", function (event) {
     const button = event.target.closest("[data-remove-id]");
+
     if (!button) return;
 
     const itemId = button.dataset.removeId;
@@ -428,7 +475,8 @@ mealItemsContainer.addEventListener("click", function (event) {
 
     renderCurrentMeal();
 
-    statusMessage.textContent = "Food removed from your meal.";
+    statusMessage.textContent =
+        "Food removed from your meal.";
 });
 
 
@@ -439,12 +487,20 @@ mealItemsContainer.addEventListener("click", function (event) {
 function updateMealTotals() {
     const totals = getMealTotals();
 
-    totalWeight.textContent = `${totals.weight.toFixed(0)} g`;
+    totalWeight.textContent =
+        `${totals.weight.toFixed(0)} g`;
 
-    mealCalories.textContent = Math.round(totals.calories);
-    mealProtein.textContent = totals.protein.toFixed(1);
-    mealCarbs.textContent = totals.carbs.toFixed(1);
-    mealFat.textContent = totals.fat.toFixed(1);
+    mealCalories.textContent =
+        Math.round(totals.calories);
+
+    mealProtein.textContent =
+        totals.protein.toFixed(1);
+
+    mealCarbs.textContent =
+        totals.carbs.toFixed(1);
+
+    mealFat.textContent =
+        totals.fat.toFixed(1);
 }
 
 
@@ -454,7 +510,16 @@ function updateMealTotals() {
 
 saveMealBtn.addEventListener("click", function () {
     if (currentMealItems.length === 0) {
-        statusMessage.textContent = "Please add at least one food item.";
+        statusMessage.textContent =
+            "Please add at least one food item.";
+
+        return;
+    }
+
+    if (!selectedDate.value) {
+        statusMessage.textContent =
+            "Please select a date first.";
+
         return;
     }
 
@@ -462,7 +527,7 @@ saveMealBtn.addEventListener("click", function () {
 
     const meal = {
         id: createId(),
-        date: selectedDate.value || getLocalDate(),
+        date: selectedDate.value,
         foodName: `Meal (${currentMealItems.length} items)`,
         servingSize: totals.weight,
         calories: Math.round(totals.calories),
@@ -477,10 +542,13 @@ saveMealBtn.addEventListener("click", function () {
 
     try {
         saveMealsToStorage();
+
     } catch (error) {
         meals.pop();
+
         statusMessage.textContent =
             "Could not save your meal. Check your browser storage.";
+
         return;
     }
 
@@ -528,6 +596,7 @@ function updateSummary() {
         sum.fat += Number(meal.fat) || 0;
 
         return sum;
+
     }, {
         calories: 0,
         protein: 0,
@@ -535,10 +604,17 @@ function updateSummary() {
         fat: 0
     });
 
-    totalCalories.textContent = Math.round(totals.calories);
-    totalProtein.textContent = totals.protein.toFixed(1);
-    totalCarbs.textContent = totals.carbs.toFixed(1);
-    totalFat.textContent = totals.fat.toFixed(1);
+    totalCalories.textContent =
+        Math.round(totals.calories);
+
+    totalProtein.textContent =
+        totals.protein.toFixed(1);
+
+    totalCarbs.textContent =
+        totals.carbs.toFixed(1);
+
+    totalFat.textContent =
+        totals.fat.toFixed(1);
 }
 
 
@@ -552,14 +628,12 @@ function updateHistory() {
 
     let displayedMeals = [...meals];
 
-    // Filter only when a history date is selected.
     if (selectedHistoryDate) {
         displayedMeals = displayedMeals.filter(
             meal => meal.date === selectedHistoryDate
         );
     }
 
-    // Newest records first.
     displayedMeals.sort((a, b) => {
         return new Date(b.createdAt || b.date) -
             new Date(a.createdAt || a.date);
@@ -678,6 +752,7 @@ clearHistorySearch.addEventListener("click", function () {
 
 mealHistory.addEventListener("click", function (event) {
     const button = event.target.closest("[data-delete-id]");
+
     if (!button) return;
 
     const mealId = button.dataset.deleteId;
@@ -690,6 +765,7 @@ mealHistory.addEventListener("click", function (event) {
 
     try {
         saveMealsToStorage();
+
     } catch (error) {
         meals = previousMeals;
 
@@ -701,15 +777,37 @@ mealHistory.addEventListener("click", function (event) {
 
     updateDisplay();
 
-    statusMessage.textContent = "Meal deleted successfully.";
+    statusMessage.textContent =
+        "Meal deleted successfully.";
 });
 
 
 /* =====================================
-   DATE CHANGE
+   DAILY DATE CHANGE
    ===================================== */
 
 selectedDate.addEventListener("change", function () {
+    const newDate = selectedDate.value;
+
+    if (!newDate) return;
+
+    // Clear unfinished food when changing dates.
+    // This prevents accidentally saving a meal
+    // under a different date.
+
+    if (
+        lastSelectedDate &&
+        newDate !== lastSelectedDate &&
+        currentMealItems.length > 0
+    ) {
+        clearMealForm();
+
+        statusMessage.textContent =
+            "Date changed. Your unfinished meal was cleared.";
+    }
+
+    lastSelectedDate = newDate;
+
     updateSummary();
 });
 
