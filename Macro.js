@@ -1,8 +1,8 @@
 
-// =====================================
-// JAYTRACKS - MACRO TRACKER
-// COMPLETE MACRO.JS
-// =====================================
+/* =====================================
+   JAYTRACKS - MACRO TRACKER
+   COMPLETE MACRO.JS
+   ===================================== */
 
 const STORAGE_KEY = "jaytracksMacroMeals";
 
@@ -38,41 +38,20 @@ const searchMessage = document.getElementById("searchMessage");
 const mealHistory = document.getElementById("mealHistory");
 const emptyMessage = document.getElementById("emptyMessage");
 
-// Optional date field for the meal being saved.
-// Supports common IDs if your HTML uses one of them.
-const mealDate =
-    document.getElementById("mealDate") ||
-    document.getElementById("recordDate");
-
-// =====================================
-// SELECTED IMAGE
-// =====================================
+const mealDate = document.getElementById("mealDate");
 
 let selectedImage = null;
+let currentPreviewURL = null;
 
 // =====================================
-// LOAD AND SAVE MEALS
+// STATUS MESSAGE
 // =====================================
 
-function loadMeals() {
-    try {
-        const saved = JSON.parse(
-            localStorage.getItem(STORAGE_KEY) || "[]"
-        );
+function showStatus(message, type = "info") {
+    if (!analysisStatus) return;
 
-        return Array.isArray(saved) ? saved : [];
-
-    } catch (error) {
-        console.error("Unable to load meals:", error);
-        return [];
-    }
-}
-
-function saveMeals(meals) {
-    localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(meals)
-    );
+    analysisStatus.textContent = message;
+    analysisStatus.dataset.type = type;
 }
 
 // =====================================
@@ -102,86 +81,115 @@ if (mealDate && !mealDate.value) {
 }
 
 // =====================================
-// IMAGE PREVIEW
+// LOAD AND SAVE MEALS
 // =====================================
 
-if (foodImage) {
-    foodImage.addEventListener("change", () => {
+function loadMeals() {
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem(STORAGE_KEY) || "[]"
+        );
 
-        const file = foodImage.files?.[0];
+        return Array.isArray(saved) ? saved : [];
+
+    } catch (error) {
+        console.error("Unable to load meals:", error);
+        return [];
+    }
+}
+
+function saveMeals(meals) {
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(meals)
+    );
+}
+
+// =====================================
+// IMAGE PREVIEW - FIXED
+// =====================================
+
+function clearImagePreview() {
+    if (currentPreviewURL) {
+        URL.revokeObjectURL(currentPreviewURL);
+        currentPreviewURL = null;
+    }
+
+    if (imagePreview) {
+        imagePreview.onload = null;
+        imagePreview.onerror = null;
+        imagePreview.removeAttribute("src");
+        imagePreview.hidden = true;
+        imagePreview.style.display = "none";
+    }
+}
+
+if (foodImage && imagePreview) {
+
+    foodImage.addEventListener("change", function () {
+
+        const file = this.files && this.files[0];
 
         selectedImage = null;
+        clearImagePreview();
 
         if (!file) {
-            if (imagePreview) {
-                imagePreview.removeAttribute("src");
-                imagePreview.style.display = "none";
-            }
-
-            return;
-        }
-
-        if (!file.type.startsWith("image/")) {
-            showStatus("Please select a valid image.", "error");
-            foodImage.value = "";
+            showStatus("No picture selected.", "info");
             return;
         }
 
         const allowedTypes = [
             "image/jpeg",
             "image/png",
-            "image/webp",
-            "image/gif"
+            "image/webp"
         ];
 
         if (!allowedTypes.includes(file.type)) {
             showStatus(
-                "Please upload a JPG, PNG, WEBP, or GIF image.",
+                "Please select a JPG, PNG, or WEBP picture.",
                 "error"
             );
 
-            foodImage.value = "";
+            this.value = "";
             return;
         }
 
-        if (file.size > 10 * 1024 * 1024) {
+        if (file.size > 8 * 1024 * 1024) {
             showStatus(
-                "The image must be smaller than 10 MB.",
+                "Please choose an image smaller than 8 MB.",
                 "error"
             );
 
-            foodImage.value = "";
+            this.value = "";
             return;
         }
 
         selectedImage = file;
 
-        if (imagePreview) {
-            const reader = new FileReader();
+        currentPreviewURL = URL.createObjectURL(file);
 
-            reader.onload = event => {
-                imagePreview.src = event.target.result;
-                imagePreview.style.display = "block";
-            };
+        imagePreview.onload = function () {
+            imagePreview.hidden = false;
+            imagePreview.style.display = "block";
 
-            reader.readAsDataURL(file);
-        }
+            showStatus(
+                "Picture selected successfully. Ready to analyze.",
+                "success"
+            );
+        };
 
-        showStatus("Picture selected. Ready to analyze.", "success");
+        imagePreview.onerror = function () {
+            clearImagePreview();
+            selectedImage = null;
+
+            showStatus(
+                "Unable to display this picture. Please select another.",
+                "error"
+            );
+        };
+
+        imagePreview.src = currentPreviewURL;
     });
-}
-
-// =====================================
-// STATUS MESSAGE
-// =====================================
-
-function showStatus(message, type = "info") {
-    if (!analysisStatus) {
-        return;
-    }
-
-    analysisStatus.textContent = message;
-    analysisStatus.dataset.type = type;
 }
 
 // =====================================
@@ -195,18 +203,16 @@ async function analyzeFood() {
         return;
     }
 
-    if (!AI_API_URL) {
-        showStatus("AI service is not connected.", "error");
-        return;
-    }
-
     const formData = new FormData();
-
     formData.append("image", selectedImage);
 
     analyzeButton.disabled = true;
     analyzeButton.textContent = "Analyzing...";
-    showStatus("Analyzing your food picture. Please wait...", "info");
+
+    showStatus(
+        "Analyzing your food picture. Please wait...",
+        "info"
+    );
 
     try {
 
@@ -224,9 +230,7 @@ async function analyzeFood() {
         }
 
         if (!response.ok) {
-            throw new Error(
-                data.error || "Food analysis failed."
-            );
+            throw new Error(data.error || "Food analysis failed.");
         }
 
         const nutrition = {
@@ -247,14 +251,15 @@ async function analyzeFood() {
 
         if (
             !nutrition.foodName ||
+            !nutrition.servingSize ||
             values.some(value =>
                 !Number.isFinite(value) || value < 0
             )
         ) {
-            throw new Error("The AI returned invalid nutrition information.");
+            throw new Error(
+                "The AI returned invalid nutrition information."
+            );
         }
-
-        // Fill nutrition form
 
         foodName.value = nutrition.foodName;
         servingSize.value = nutrition.servingSize;
@@ -264,7 +269,7 @@ async function analyzeFood() {
         calories.value = nutrition.calories;
 
         showStatus(
-            "Analysis complete! Review and correct the nutrition estimates before saving.",
+            "Analysis complete! Review the estimates before saving.",
             "success"
         );
 
@@ -293,9 +298,7 @@ if (analyzeButton) {
 // =====================================
 
 function getMealDate() {
-    return mealDate?.value ||
-        historyDate?.value ||
-        getLocalDate();
+    return mealDate?.value || getLocalDate();
 }
 
 // =====================================
@@ -304,13 +307,13 @@ function getMealDate() {
 
 function saveMeal() {
 
-    const name = foodName?.value.trim();
-    const serving = servingSize?.value.trim();
+    const name = foodName.value.trim();
+    const serving = servingSize.value.trim();
 
-    const proteinValue = Number(protein?.value);
-    const carbsValue = Number(carbs?.value);
-    const fatValue = Number(fat?.value);
-    const caloriesValue = Number(calories?.value);
+    const proteinValue = Number(protein.value);
+    const carbsValue = Number(carbs.value);
+    const fatValue = Number(fat.value);
+    const caloriesValue = Number(calories.value);
 
     if (!name || !serving) {
         alert("Please enter the food name and serving size.");
@@ -373,25 +376,24 @@ if (saveMealButton) {
 
 function clearMealForm() {
 
-    if (foodName) foodName.value = "";
-    if (servingSize) servingSize.value = "";
-    if (protein) protein.value = "";
-    if (carbs) carbs.value = "";
-    if (fat) fat.value = "";
-    if (calories) calories.value = "";
+    foodName.value = "";
+    servingSize.value = "";
+    protein.value = "";
+    carbs.value = "";
+    fat.value = "";
+    calories.value = "";
 
     if (foodImage) {
         foodImage.value = "";
     }
 
     selectedImage = null;
+    clearImagePreview();
 
-    if (imagePreview) {
-        imagePreview.removeAttribute("src");
-        imagePreview.style.display = "none";
-    }
-
-    showStatus("Meal saved. You can analyze another picture.", "success");
+    showStatus(
+        "Meal saved. You can analyze another picture.",
+        "success"
+    );
 }
 
 // =====================================
@@ -401,11 +403,7 @@ function clearMealForm() {
 function updateDashboard() {
 
     const meals = loadMeals();
-
-    const selectedDate =
-        mealDate?.value ||
-        historyDate?.value ||
-        getLocalDate();
+    const selectedDate = getMealDate();
 
     const dailyMeals = meals.filter(meal =>
         meal.date === selectedDate
@@ -427,21 +425,10 @@ function updateDashboard() {
         calories: 0
     });
 
-    if (totalProtein) {
-        totalProtein.textContent = totals.protein.toFixed(1);
-    }
-
-    if (totalCarbs) {
-        totalCarbs.textContent = totals.carbs.toFixed(1);
-    }
-
-    if (totalFat) {
-        totalFat.textContent = totals.fat.toFixed(1);
-    }
-
-    if (totalCalories) {
-        totalCalories.textContent = Math.round(totals.calories);
-    }
+    totalProtein.textContent = totals.protein.toFixed(1);
+    totalCarbs.textContent = totals.carbs.toFixed(1);
+    totalFat.textContent = totals.fat.toFixed(1);
+    totalCalories.textContent = Math.round(totals.calories);
 }
 
 // =====================================
@@ -450,13 +437,9 @@ function updateDashboard() {
 
 function renderHistory() {
 
-    if (!mealHistory) {
-        return;
-    }
-
     const meals = loadMeals();
 
-    const selectedDate = historyDate?.value || "";
+    const selectedDate = historyDate.value;
 
     const filteredMeals = selectedDate
         ? meals.filter(meal => meal.date === selectedDate)
@@ -464,21 +447,16 @@ function renderHistory() {
 
     mealHistory.innerHTML = "";
 
-    if (searchMessage) {
-        searchMessage.textContent = selectedDate
-            ? `Showing meals for ${formatDate(selectedDate)}`
-            : "Showing all meal records";
-    }
+    searchMessage.textContent = selectedDate
+        ? `Showing meals for ${formatDate(selectedDate)}`
+        : "Showing all meal records";
 
-    if (emptyMessage) {
-        emptyMessage.style.display =
-            filteredMeals.length === 0 ? "block" : "none";
-    }
+    emptyMessage.style.display =
+        filteredMeals.length === 0 ? "block" : "none";
 
     filteredMeals.forEach(meal => {
 
         const card = document.createElement("div");
-
         card.className = "meal-history-card";
 
         const details = document.createElement("div");
@@ -501,12 +479,7 @@ function renderHistory() {
             `Fat: ${meal.fat}g | ` +
             `Calories: ${meal.calories} kcal`;
 
-        details.append(
-            title,
-            date,
-            serving,
-            nutrition
-        );
+        details.append(title, date, serving, nutrition);
 
         const deleteButton = document.createElement("button");
 
@@ -519,7 +492,6 @@ function renderHistory() {
         });
 
         card.append(details, deleteButton);
-
         mealHistory.appendChild(card);
     });
 }
@@ -536,11 +508,9 @@ function deleteMeal(id) {
 
     const meals = loadMeals();
 
-    const updatedMeals = meals.filter(meal =>
-        meal.id !== id
+    saveMeals(
+        meals.filter(meal => meal.id !== id)
     );
-
-    saveMeals(updatedMeals);
 
     updateDashboard();
     renderHistory();
@@ -550,43 +520,31 @@ function deleteMeal(id) {
 // SEARCH HISTORY
 // =====================================
 
-if (historyDate) {
-
-    historyDate.addEventListener("change", () => {
-        updateDashboard();
-        renderHistory();
-    });
-}
+historyDate.addEventListener("change", () => {
+    renderHistory();
+});
 
 // =====================================
 // SHOW ALL RECORDS
 // =====================================
 
-if (clearSearchButton) {
+clearSearchButton.addEventListener("click", () => {
 
-    clearSearchButton.addEventListener("click", () => {
+    historyDate.value = "";
 
-        if (historyDate) {
-            historyDate.value = "";
-        }
-
-        renderHistory();
-    });
-}
+    renderHistory();
+});
 
 // =====================================
-// UPDATE WHEN MEAL DATE CHANGES
+// UPDATE WHEN DATE CHANGES
 // =====================================
 
-if (mealDate) {
-
-    mealDate.addEventListener("change", () => {
-        updateDashboard();
-    });
-}
+mealDate.addEventListener("change", () => {
+    updateDashboard();
+});
 
 // =====================================
-// INITIALIZE MACRO TRACKER
+// INITIALIZE
 // =====================================
 
 updateDashboard();
