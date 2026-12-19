@@ -1,6 +1,8 @@
 
 // =====================================
-// JAYTRACKS - BEGINNER WORKOUT TRACKER
+// JAYTRACKS - WORKOUT TRACKER
+// 4 DAYS PER WEEK
+// 2 SETS PER EXERCISE
 // =====================================
 
 const STORAGE_KEY = "jaytracksWorkoutRecords";
@@ -12,13 +14,15 @@ const IMAGE_BASE_URL =
     "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
 
 // =====================================
-// BEGINNER WORKOUT SCHEDULE
-// 2 sets per exercise
+// WORKOUT SCHEDULE
 // =====================================
 
 const workouts = {
+
+    // MONDAY - UPPER BODY A
+
     upperA: {
-        name: "Upper Body A",
+        name: "Monday - Upper Body A",
         exercises: [
             {
                 name: "Chest Press Machine",
@@ -47,19 +51,28 @@ const workouts = {
                 reps: "8-12",
                 description: "Curl the handles or dumbbells without swinging your body.",
                 searchTerms: ["dumbbell curl", "cable biceps curl", "barbell curl"]
+            },
+            {
+                name: "Triceps Extension",
+                sets: 2,
+                reps: "8-12",
+                description: "Extend your arms using controlled movement while keeping your elbows steady.",
+                searchTerms: ["triceps extension", "cable triceps extension", "overhead triceps extension"]
             }
         ]
     },
 
+    // TUESDAY - LOWER BODY A
+
     lowerA: {
-        name: "Lower Body A",
+        name: "Tuesday - Lower Body A",
         exercises: [
             {
-                name: "Leg Press",
+                name: "Squat",
                 sets: 2,
                 reps: "8-12",
-                description: "Press the platform smoothly. Avoid locking your knees.",
-                searchTerms: ["leg press"]
+                description: "Lower your hips with control while keeping your feet stable.",
+                searchTerms: ["barbell squat", "bodyweight squat", "squat"]
             },
             {
                 name: "Leg Extension",
@@ -85,8 +98,10 @@ const workouts = {
         ]
     },
 
+    // THURSDAY - UPPER BODY B
+
     upperB: {
-        name: "Upper Body B",
+        name: "Thursday - Upper Body B",
         exercises: [
             {
                 name: "Chest Press Machine",
@@ -110,6 +125,13 @@ const workouts = {
                 searchTerms: ["machine shoulder press", "shoulder press"]
             },
             {
+                name: "Biceps Curl",
+                sets: 2,
+                reps: "8-12",
+                description: "Curl the handles or dumbbells without swinging your body.",
+                searchTerms: ["dumbbell curl", "cable biceps curl", "barbell curl"]
+            },
+            {
                 name: "Triceps Pushdown",
                 sets: 2,
                 reps: "8-12",
@@ -119,8 +141,10 @@ const workouts = {
         ]
     },
 
+    // SATURDAY - LOWER BODY B
+
     lowerB: {
-        name: "Lower Body B",
+        name: "Saturday - Lower Body B",
         exercises: [
             {
                 name: "Leg Press",
@@ -152,6 +176,7 @@ const workouts = {
             }
         ]
     }
+
 };
 
 // =====================================
@@ -186,6 +211,20 @@ function getToday() {
 }
 
 workoutDate.value = getToday();
+
+// Automatically select the scheduled workout day
+function getWorkoutDay(dateString) {
+    const date = new Date(dateString + "T12:00:00");
+
+    const days = {
+        1: "upperA",
+        2: "lowerA",
+        4: "upperB",
+        6: "lowerB"
+    };
+
+    return days[date.getDay()] || "upperA";
+}
 
 // =====================================
 // LOAD RECORDS
@@ -243,6 +282,7 @@ function findWorkout(date, day) {
 let exerciseDatabase = null;
 
 async function loadExerciseDatabase() {
+
     if (exerciseDatabase) {
         return exerciseDatabase;
     }
@@ -271,6 +311,7 @@ function normalizeName(value) {
 }
 
 async function findExerciseImage(exercise) {
+
     const database = await loadExerciseDatabase();
 
     if (!database || !Array.isArray(database)) {
@@ -286,6 +327,7 @@ async function findExerciseImage(exercise) {
     let bestScore = 0;
 
     database.forEach(item => {
+
         if (!item.name || !Array.isArray(item.images) || !item.images.length) {
             return;
         }
@@ -295,6 +337,7 @@ async function findExerciseImage(exercise) {
         let score = 0;
 
         terms.forEach(term => {
+
             if (!term) return;
 
             if (candidate === term) {
@@ -325,6 +368,7 @@ async function findExerciseImage(exercise) {
 // =====================================
 
 function renderWorkout() {
+
     const date = workoutDate.value;
     const day = workoutType.value;
     const workout = workouts[day];
@@ -336,6 +380,7 @@ function renderWorkout() {
     exerciseContainer.replaceChildren();
 
     workout.exercises.forEach((exercise, exerciseIndex) => {
+
         const savedExercise = savedWorkout?.exercises?.find(
             item => item.name === exercise.name
         );
@@ -345,6 +390,8 @@ function renderWorkout() {
 
         const heading = document.createElement("h3");
         heading.textContent = exercise.name;
+
+        // IMAGE
 
         const imageWrapper = document.createElement("div");
         imageWrapper.className = "exercise-image-wrapper";
@@ -361,7 +408,11 @@ function renderWorkout() {
         imageWrapper.append(image, imageStatus);
 
         findExerciseImage(exercise).then(imageUrl => {
+
+            if (!imageWrapper.isConnected) return;
+
             if (imageUrl) {
+
                 image.src = imageUrl;
 
                 image.onload = () => {
@@ -372,15 +423,21 @@ function renderWorkout() {
                     imageStatus.textContent = "Guide picture unavailable.";
                     image.style.display = "none";
                 };
+
             } else {
+
                 imageStatus.textContent =
                     "Guide picture unavailable. Check your internet connection.";
+
                 image.style.display = "none";
             }
         });
 
+        // EXERCISE INFORMATION
+
         const info = document.createElement("p");
         info.className = "exercise-info";
+
         info.textContent =
             exercise.sets + " Sets | Suggested reps: " + exercise.reps;
 
@@ -388,12 +445,16 @@ function renderWorkout() {
         description.className = "exercise-description";
         description.textContent = exercise.description;
 
+        // SET HEADINGS
+
         const setHeading = document.createElement("div");
         setHeading.className = "set-heading";
 
         ["Set", "Weight (kg)", "Reps", "Done"].forEach(text => {
+
             const item = document.createElement("span");
             item.textContent = text;
+
             setHeading.appendChild(item);
         });
 
@@ -405,7 +466,10 @@ function renderWorkout() {
             setHeading
         );
 
+        // SET ROWS
+
         for (let i = 0; i < exercise.sets; i++) {
+
             const savedSet = savedExercise?.sets?.[i] || {};
 
             const row = document.createElement("div");
@@ -458,6 +522,7 @@ function renderWorkout() {
 // =====================================
 
 function updateProgress() {
+
     const checkboxes =
         exerciseContainer.querySelectorAll(".done-input");
 
@@ -482,6 +547,7 @@ function updateProgress() {
 // =====================================
 
 function collectWorkout() {
+
     const date = workoutDate.value;
     const day = workoutType.value;
     const workout = workouts[day];
@@ -495,12 +561,15 @@ function collectWorkout() {
     const exercises = [];
 
     exerciseCards.forEach((card, exerciseIndex) => {
+
         const exercise = workout.exercises[exerciseIndex];
+
         const rows = card.querySelectorAll(".set-row");
 
         const sets = [];
 
         rows.forEach(row => {
+
             const weightInput = row.querySelector(".weight-input");
             const repsInput = row.querySelector(".reps-input");
             const doneInput = row.querySelector(".done-input");
@@ -556,6 +625,7 @@ function collectWorkout() {
 // =====================================
 
 function saveWorkout() {
+
     if (!workoutDate.value) {
         alert("Please select a workout date.");
         return;
@@ -605,6 +675,7 @@ function saveWorkout() {
 // =====================================
 
 function updateSummary() {
+
     const totalWorkouts = workoutRecords.length;
 
     const totalSets = workoutRecords.reduce(
@@ -645,6 +716,7 @@ function updateSummary() {
 // =====================================
 
 function displayHistory() {
+
     historyList.replaceChildren();
 
     let records = [...workoutRecords];
@@ -652,13 +724,16 @@ function displayHistory() {
     const selectedDate = searchDate.value;
 
     if (selectedDate) {
+
         records = records.filter(record =>
             record.date === selectedDate
         );
 
         searchMessage.textContent =
             "Search results for: " + selectedDate;
+
     } else {
+
         searchMessage.textContent = "";
     }
 
@@ -670,15 +745,18 @@ function displayHistory() {
         records.length === 0 ? "block" : "none";
 
     records.forEach(record => {
+
         const card = document.createElement("div");
         card.className = "history-card";
 
         const heading = document.createElement("h3");
+
         heading.textContent =
             record.workoutName + " - " + record.date;
 
         const completed = document.createElement("p");
         completed.className = "history-completed";
+
         completed.textContent =
             "Completed Sets: " +
             record.completedSets + " / " + record.totalSets;
@@ -686,6 +764,7 @@ function displayHistory() {
         card.append(heading, completed);
 
         (record.exercises || []).forEach(exercise => {
+
             const exerciseCard = document.createElement("div");
             exerciseCard.className = "history-exercise";
 
@@ -695,6 +774,7 @@ function displayHistory() {
             exerciseCard.appendChild(exerciseHeading);
 
             (exercise.sets || []).forEach((set, index) => {
+
                 const detail = document.createElement("p");
 
                 detail.textContent =
@@ -718,6 +798,7 @@ function displayHistory() {
         });
 
         card.appendChild(deleteButton);
+
         historyList.appendChild(card);
     });
 }
@@ -727,6 +808,7 @@ function displayHistory() {
 // =====================================
 
 function deleteWorkout(id) {
+
     if (!confirm("Are you sure you want to delete this workout?")) {
         return;
     }
@@ -753,7 +835,15 @@ function deleteWorkout(id) {
 // EVENTS
 // =====================================
 
-workoutDate.addEventListener("change", renderWorkout);
+workoutDate.addEventListener("change", () => {
+
+    if (!workoutDate.value) return;
+
+    workoutType.value = getWorkoutDay(workoutDate.value);
+
+    renderWorkout();
+});
+
 workoutType.addEventListener("change", renderWorkout);
 
 saveWorkoutButton.addEventListener("click", saveWorkout);
@@ -761,13 +851,17 @@ saveWorkoutButton.addEventListener("click", saveWorkout);
 searchDate.addEventListener("change", displayHistory);
 
 clearSearch.addEventListener("click", () => {
+
     searchDate.value = "";
+
     displayHistory();
 });
 
 // =====================================
 // INITIALIZE
 // =====================================
+
+workoutType.value = getWorkoutDay(workoutDate.value);
 
 renderWorkout();
 updateSummary();
@@ -778,13 +872,18 @@ displayHistory();
 // =====================================
 
 if ("serviceWorker" in navigator) {
+
     window.addEventListener("load", () => {
+
         navigator.serviceWorker.register("./sw.js")
             .catch(error => {
+
                 console.error(
                     "Service Worker registration failed:",
                     error
                 );
+
             });
+
     });
 }
