@@ -1,4 +1,8 @@
 
+/* =====================================
+   JAYTRACKS - WORKOUT TRACKER
+   ===================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -205,7 +209,7 @@ input[type="date"] {
     margin-bottom: 12px;
 }
 
-/* SMALL EXERCISE GUIDE IMAGE */
+/* EXERCISE GUIDE IMAGE */
 
 .exercise-image-wrapper {
     width: 150px;
@@ -399,6 +403,8 @@ button:hover {
     background: #b91c1c;
 }
 
+/* EMPTY MESSAGE */
+
 .empty {
     color: #9ca3af;
     text-align: center;
@@ -417,6 +423,7 @@ footer {
 /* MOBILE */
 
 @media (max-width: 768px) {
+
     body {
         padding: 12px;
     }
@@ -431,6 +438,7 @@ footer {
 }
 
 @media (max-width: 480px) {
+
     .summary-card {
         padding: 15px;
     }
