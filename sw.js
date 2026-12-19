@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "jaytracks-offline-v8";
+const CACHE_NAME = "jaytracks-offline-v9";
 
 const FILES_TO_CACHE = [
     // EXPENSE TRACKER
@@ -21,6 +21,9 @@ const FILES_TO_CACHE = [
     "./Macro.html",
     "./Macro.css",
     "./Macro.js",
+
+    // SHARED TRACKER CONNECTION
+    "./JayTracksSync.js",
 
     // PWA FILES
     "./manifest.json",
@@ -58,16 +61,17 @@ self.addEventListener("install", event => {
 // ACTIVATE
 self.addEventListener("activate", event => {
     event.waitUntil(
-        caches.keys().then(keys => {
-            return Promise.all(
-                keys
-                    .filter(key => key !== CACHE_NAME)
-                    .map(key => caches.delete(key))
-            );
-        })
+        Promise.all([
+            caches.keys().then(keys => {
+                return Promise.all(
+                    keys
+                        .filter(key => key !== CACHE_NAME)
+                        .map(key => caches.delete(key))
+                );
+            }),
+            self.clients.claim()
+        ])
     );
-
-    self.clients.claim();
 });
 
 // FETCH
