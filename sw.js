@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "jaytracks-offline-v7";
+const CACHE_NAME = "jaytracks-offline-v8";
 
 const FILES_TO_CACHE = [
     // EXPENSE TRACKER
@@ -17,6 +17,11 @@ const FILES_TO_CACHE = [
     "./Workout.css",
     "./Workout.js",
 
+    // MACRO TRACKER
+    "./Macro.html",
+    "./Macro.css",
+    "./Macro.js",
+
     // PWA FILES
     "./manifest.json",
     "./icon-192.png",
@@ -26,8 +31,24 @@ const FILES_TO_CACHE = [
 // INSTALL
 self.addEventListener("install", event => {
     event.waitUntil(
-        caches.open(CACHE_NAME).then(cache => {
-            return cache.addAll(FILES_TO_CACHE);
+        caches.open(CACHE_NAME).then(async cache => {
+            const results = await Promise.allSettled(
+                FILES_TO_CACHE.map(file => cache.add(file))
+            );
+
+            const failed = results
+                .map((result, index) => ({
+                    result,
+                    file: FILES_TO_CACHE[index]
+                }))
+                .filter(item => item.result.status === "rejected");
+
+            if (failed.length) {
+                console.error(
+                    "Some files could not be cached:",
+                    failed.map(item => item.file)
+                );
+            }
         })
     );
 
@@ -55,13 +76,29 @@ self.addEventListener("fetch", event => {
         return;
     }
 
+    const url = new URL(event.request.url);
+
+    if (url.origin !== self.location.origin) {
+        return;
+    }
+
     event.respondWith(
         caches.match(event.request).then(cachedFile => {
             if (cachedFile) {
                 return cachedFile;
             }
 
-            return fetch(event.request).catch(() => {
+            return fetch(event.request).then(response => {
+                if (response.ok) {
+                    const copy = response.clone();
+
+                    caches.open(CACHE_NAME).then(cache => {
+                        cache.put(event.request, copy);
+                    });
+                }
+
+                return response;
+            }).catch(() => {
                 if (event.request.mode === "navigate") {
                     return caches.match("./Expense.html");
                 }
