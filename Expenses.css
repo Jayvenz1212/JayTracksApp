@@ -1,18 +1,19 @@
 
-/* =====================================
-   JAYTRACKS - EXPENSE TRACKER
-   ===================================== */
+/* =========================================
+   JAYTRACKS - DAILY EXPENSE TRACKER
+   ========================================= */
 
 :root {
-    --background: #111827;
-    --panel: #1f2937;
-    --panel-light: #273449;
+    --bg: #111827;
+    --card: #1f2937;
     --border: #374151;
     --text: #f9fafb;
     --muted: #9ca3af;
-    --green: #10b981;
-    --green-dark: #059669;
-    --red: #ef4444;
+    --green: #4ade80;
+    --green-dark: #16a34a;
+    --red: #f87171;
+    --yellow: #facc15;
+    --blue: #60a5fa;
 }
 
 * {
@@ -23,190 +24,190 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: var(--background);
+    background: var(--bg);
     color: var(--text);
     padding: 20px;
     line-height: 1.5;
 }
 
 .container {
-    width: 100%;
-    max-width: 1000px;
+    max-width: 1100px;
     margin: auto;
 }
 
-/* HEADER */
+
+/* =========================================
+   HEADER
+   ========================================= */
 
 header {
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
 header h1 {
     color: var(--green);
-    font-size: 32px;
-    margin-bottom: 8px;
+    font-size: 30px;
+    margin-bottom: 5px;
 }
 
 header p {
     color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 10px;
 }
 
 .offline-status {
     display: inline-block;
-    font-size: 12px;
-    color: var(--green);
-    background: #064e3b;
-    padding: 6px 12px;
-    border-radius: 20px;
-    margin-top: 8px;
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: bold;
 }
-
-/* NAVIGATION */
 
 .page-navigation {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 22px;
+    margin-top: 20px;
 }
 
 .nav-link {
-    display: inline-block;
-    padding: 11px 15px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    color: var(--muted);
     text-decoration: none;
-    font-size: 13px;
-    font-weight: bold;
-    transition: 0.2s ease;
-}
-
-.nav-link:hover {
     color: var(--text);
-    border-color: var(--green);
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.2s;
 }
 
+.nav-link:hover,
 .nav-link.active {
-    background: var(--green);
-    color: #06281e;
-    border-color: var(--green);
+    background: var(--green-dark);
+    border-color: var(--green-dark);
+    color: white;
 }
 
-/* CARDS */
+
+/* =========================================
+   CARDS
+   ========================================= */
 
 .card {
-    background: var(--panel);
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 24px;
-    margin-bottom: 22px;
+    padding: 22px;
+    margin-bottom: 20px;
 }
 
 .card h2 {
+    margin-bottom: 12px;
     font-size: 21px;
-    margin-bottom: 15px;
 }
 
 .card h3 {
-    margin-top: 20px;
-    margin-bottom: 12px;
+    margin: 20px 0 12px;
+    font-size: 17px;
 }
 
 .card p {
     color: var(--muted);
     margin-bottom: 12px;
-    line-height: 1.5;
 }
 
-/* LABELS AND INPUTS */
 
-label {
-    display: block;
-    font-size: 13px;
-    font-weight: bold;
-    margin: 15px 0 7px;
-    color: #d1d5db;
-}
+/* =========================================
+   INPUTS
+   ========================================= */
 
 input,
-select,
-textarea {
+select {
     width: 100%;
-    min-width: 0;
-    padding: 12px;
-    background: var(--background);
+    padding: 13px;
+    margin: 8px 0;
+    background: #111827;
+    color: var(--text);
     border: 1px solid var(--border);
     border-radius: 8px;
-    color: var(--text);
-    font-family: Arial, sans-serif;
-    font-size: 14px;
+    font-size: 15px;
     outline: none;
 }
 
 input:focus,
-select:focus,
-textarea:focus {
+select:focus {
     border-color: var(--green);
 }
 
-input::placeholder,
-textarea::placeholder {
+input::placeholder {
     color: #6b7280;
 }
 
-input[type="date"] {
-    color-scheme: dark;
-}
 
-form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 15px;
-}
-
-/* BUTTONS */
+/* =========================================
+   BUTTONS
+   ========================================= */
 
 button {
-    padding: 13px 17px;
-    background: var(--green);
-    color: #06281e;
     border: none;
     border-radius: 8px;
-    cursor: pointer;
-    font-family: inherit;
+    padding: 12px 16px;
+    margin-top: 8px;
+    background: var(--green-dark);
+    color: white;
     font-size: 14px;
     font-weight: bold;
-    transition: 0.2s ease;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
 button:hover {
-    background: var(--green-dark);
-    color: white;
+    background: #15803d;
 }
 
-button:focus-visible,
-a:focus-visible {
-    outline: 2px solid var(--green);
-    outline-offset: 3px;
+button:active {
+    transform: scale(0.98);
 }
 
-/* ALLOWANCE */
+.secondary-btn {
+    background: #4b5563;
+}
+
+.secondary-btn:hover {
+    background: #374151;
+}
+
+.delete-btn,
+.delete-day-btn {
+    background: #dc2626;
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.delete-btn:hover,
+.delete-day-btn:hover {
+    background: #b91c1c;
+}
+
+
+/* =========================================
+   ALLOWANCE
+   ========================================= */
+
+.allowance-card {
+    text-align: center;
+}
 
 #budgetDisplay {
     color: var(--green);
-    margin-top: 20px;
-    font-size: 28px;
-    overflow-wrap: anywhere;
+    font-size: 32px;
+    margin-top: 15px;
 }
 
-/* SUMMARY */
+
+/* =========================================
+   SUMMARY
+   ========================================= */
 
 .summary-grid {
     display: grid;
@@ -216,108 +217,216 @@ a:focus-visible {
 }
 
 .summary-card {
-    background: var(--panel-light);
+    background: var(--card);
     border: 1px solid var(--border);
-    padding: 17px;
-    border-radius: 10px;
-    min-width: 0;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
 }
 
 .summary-card p {
     color: var(--muted);
-    margin-bottom: 8px;
     font-size: 13px;
 }
 
 .summary-card h2 {
     color: var(--green);
-    font-size: 22px;
+    font-size: 21px;
+    margin-top: 8px;
     overflow-wrap: anywhere;
 }
 
-/* PROGRESS */
 
-.progress-bar {
+/* =========================================
+   PROGRESS BAR
+   ========================================= */
+
+.progress-bar,
+.allocation-bar {
     width: 100%;
     height: 12px;
-    background: var(--border);
+    background: #374151;
     border-radius: 20px;
     overflow: hidden;
-    margin: 15px 0;
+    margin: 12px 0;
 }
 
 #progressFill {
+    width: 0;
     height: 100%;
-    width: 0%;
     background: var(--green);
-    transition: width 0.3s ease;
+    border-radius: 20px;
+    transition: width 0.3s;
 }
 
-/* EXPENSES AND SAVINGS */
+
+/* =========================================
+   BUDGET BREAKDOWN
+   ========================================= */
+
+.allocation-card {
+    border-color: #365b46;
+}
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.allocation-total-box {
+    background: #142c21;
+    border: 1px solid #166534;
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+    margin: 18px 0;
+}
+
+.allocation-total-box p {
+    margin-bottom: 5px;
+}
+
+.allocation-total-box h2 {
+    color: var(--green);
+    font-size: 27px;
+}
+
+.allocation-item {
+    padding: 17px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.allocation-item:last-of-type {
+    border-bottom: none;
+}
+
+.allocation-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.allocation-heading h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.allocation-heading span {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.allocation-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.allocation-details p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.allocation-details strong {
+    color: var(--text);
+    display: block;
+    margin-top: 3px;
+    overflow-wrap: anywhere;
+}
+
+.allocation-bar {
+    height: 8px;
+    margin-top: 14px;
+}
+
+.allocation-bar div {
+    width: 0;
+    height: 100%;
+    background: var(--green);
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+#fill-food {
+    background: var(--blue);
+}
+
+#fill-savings {
+    background: #a78bfa;
+}
+
+#fill-school {
+    background: var(--yellow);
+}
+
+#fill-emergency {
+    background: #fb923c;
+}
+
+.allocation-note {
+    font-size: 12px;
+    margin-top: 18px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   EXPENSE AND SAVINGS ITEMS
+   ========================================= */
 
 .expense-item,
 .saving-item {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 12px;
-    background: var(--panel-light);
-    padding: 15px;
-    border-radius: 10px;
-    margin-bottom: 10px;
+    background: #111827;
     border: 1px solid var(--border);
+    padding: 13px;
+    border-radius: 8px;
+    margin: 10px 0;
 }
 
 .item-details {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    flex: 1;
     min-width: 0;
+}
+
+.item-details strong {
     overflow-wrap: anywhere;
 }
 
 .item-details small {
     color: var(--muted);
+    margin-top: 4px;
 }
 
-/* DELETE BUTTONS */
-
-.delete-btn,
-.delete-day-btn {
-    background: var(--red);
-    color: white;
-    padding: 9px 14px;
-    font-size: 13px;
-    flex-shrink: 0;
+.expense-item > strong,
+.saving-item > strong {
+    overflow-wrap: anywhere;
 }
 
-.delete-btn:hover,
-.delete-day-btn:hover {
-    background: #b91c1c;
-}
 
-#emptyMessage,
-#emptySavingsMessage,
-#emptyHistory {
-    color: var(--muted);
-    margin-top: 15px;
-}
-
-/* SAVINGS SUMMARY */
+/* =========================================
+   REGULAR SAVINGS
+   ========================================= */
 
 .savings-summary {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
-    margin-top: 22px;
+    margin: 20px 0;
 }
 
-.savings-summary div {
-    background: var(--panel-light);
+.savings-summary > div {
+    background: #111827;
     border: 1px solid var(--border);
-    padding: 17px;
     border-radius: 10px;
+    padding: 16px;
+    text-align: center;
 }
 
 .savings-summary h2 {
@@ -325,124 +434,192 @@ a:focus-visible {
     overflow-wrap: anywhere;
 }
 
-/* HISTORY */
+.savings-summary p {
+    font-size: 13px;
+}
+
+
+/* =========================================
+   EMERGENCY SAVINGS
+   ========================================= */
+
+.emergency-card {
+    border-color: #854d0e;
+}
+
+.emergency-summary {
+    background: #302314;
+    border: 1px solid #854d0e;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 18px 0;
+    text-align: center;
+}
+
+.emergency-summary h2 {
+    color: #fb923c;
+    font-size: 27px;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   HISTORY SEARCH
+   ========================================= */
 
 .history-search {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin: 15px 0;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
 }
 
 .history-search input {
-    flex: 1;
-    min-width: 180px;
+    margin: 0;
 }
 
 .history-search button {
-    padding: 12px 18px;
-}
-
-#clearHistorySearch {
-    background: #4b5563;
-    color: white;
-}
-
-#clearHistorySearch:hover {
-    background: #374151;
+    margin: 0;
+    white-space: nowrap;
 }
 
 #searchMessage {
+    font-size: 13px;
     color: var(--green);
-    margin-bottom: 15px;
-    font-size: 14px;
 }
 
-/* TABLE */
+
+/* =========================================
+   HISTORY TABLE
+   ========================================= */
 
 .table-wrapper {
     width: 100%;
     overflow-x: auto;
+    margin-top: 15px;
 }
 
 table {
     width: 100%;
+    min-width: 850px;
     border-collapse: collapse;
-    min-width: 780px;
 }
 
 th,
 td {
-    padding: 14px;
+    padding: 12px;
     text-align: left;
     border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    white-space: nowrap;
 }
 
 th {
-    background: var(--background);
     color: var(--green);
+    background: #111827;
 }
 
 td {
-    color: #e5e7eb;
+    color: var(--text);
 }
 
-/* FOOTER */
+tr:hover td {
+    background: #273449;
+}
+
+
+/* =========================================
+   EMPTY MESSAGES
+   ========================================= */
+
+#emptyMessage,
+#emptySavingsMessage,
+#emptyEmergencySavingsMessage,
+#emptyHistory {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   FOOTER
+   ========================================= */
 
 footer {
     text-align: center;
     padding: 20px 10px;
-    color: #6b7280;
+    color: var(--muted);
     font-size: 12px;
 }
 
 footer p {
-    margin-bottom: 5px;
+    margin: 5px 0;
 }
 
-/* RESPONSIVE */
 
-@media (max-width: 768px) {
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 750px) {
+
     body {
         padding: 12px;
+    }
+
+    header h1 {
+        font-size: 25px;
     }
 
     .summary-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .savings-summary {
-        grid-template-columns: 1fr;
-    }
-
-    .card {
-        padding: 18px;
-    }
-}
-
-@media (max-width: 480px) {
-    header h1 {
-        font-size: 27px;
-    }
-
-    .summary-grid {
-        gap: 10px;
-    }
-
     .summary-card {
-        padding: 14px;
+        padding: 14px 8px;
     }
 
     .summary-card h2 {
         font-size: 18px;
     }
 
-    .history-search {
-        flex-direction: column;
+    .allocation-details {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .history-search button {
-        width: 100%;
+    .history-search {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .history-search input {
+        grid-column: 1 / -1;
+    }
+
+    .nav-link {
+        font-size: 12px;
+        padding: 9px 10px;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .card {
+        padding: 16px;
+    }
+
+    .summary-card h2 {
+        font-size: 16px;
+    }
+
+    .allocation-heading h3 {
+        font-size: 14px;
+    }
+
+    .allocation-details {
+        grid-template-columns: 1fr 1fr;
     }
 
     .expense-item,
@@ -450,10 +627,9 @@ footer p {
         flex-wrap: wrap;
     }
 
-    .nav-link {
-        flex: 1;
-        text-align: center;
-        padding: 11px 8px;
-        font-size: 12px;
+    .expense-item .delete-btn,
+    .saving-item .delete-btn {
+        margin-left: auto;
     }
+
 }
