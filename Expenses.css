@@ -1,8 +1,4 @@
 
-/* =========================================
-   JAYTRACKS - DAILY EXPENSE TRACKER
-   ========================================= */
-
 :root {
     --bg: #111827;
     --card: #1f2937;
@@ -34,11 +30,6 @@ body {
     max-width: 1100px;
     margin: auto;
 }
-
-
-/* =========================================
-   HEADER
-   ========================================= */
 
 header {
     text-align: center;
@@ -88,11 +79,6 @@ header p {
     color: white;
 }
 
-
-/* =========================================
-   CARDS
-   ========================================= */
-
 .card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -116,11 +102,6 @@ header p {
     margin-bottom: 12px;
 }
 
-
-/* =========================================
-   INPUTS
-   ========================================= */
-
 input,
 select {
     width: 100%;
@@ -142,11 +123,6 @@ select:focus {
 input::placeholder {
     color: #6b7280;
 }
-
-
-/* =========================================
-   BUTTONS
-   ========================================= */
 
 button {
     border: none;
@@ -189,11 +165,6 @@ button:active {
     background: #b91c1c;
 }
 
-
-/* =========================================
-   ALLOWANCE
-   ========================================= */
-
 .allowance-card {
     text-align: center;
 }
@@ -203,11 +174,6 @@ button:active {
     font-size: 32px;
     margin-top: 15px;
 }
-
-
-/* =========================================
-   SUMMARY
-   ========================================= */
 
 .summary-grid {
     display: grid;
@@ -236,11 +202,6 @@ button:active {
     overflow-wrap: anywhere;
 }
 
-
-/* =========================================
-   PROGRESS BAR
-   ========================================= */
-
 .progress-bar,
 .allocation-bar {
     width: 100%;
@@ -258,11 +219,6 @@ button:active {
     border-radius: 20px;
     transition: width 0.3s;
 }
-
-
-/* =========================================
-   BUDGET BREAKDOWN
-   ========================================= */
 
 .allocation-card {
     border-color: #365b46;
@@ -371,11 +327,6 @@ button:active {
     line-height: 1.6;
 }
 
-
-/* =========================================
-   EXPENSE AND SAVINGS ITEMS
-   ========================================= */
-
 .expense-item,
 .saving-item {
     display: flex;
@@ -409,11 +360,6 @@ button:active {
     overflow-wrap: anywhere;
 }
 
-
-/* =========================================
-   REGULAR SAVINGS
-   ========================================= */
-
 .savings-summary {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -438,11 +384,6 @@ button:active {
     font-size: 13px;
 }
 
-
-/* =========================================
-   EMERGENCY SAVINGS
-   ========================================= */
-
 .emergency-card {
     border-color: #854d0e;
 }
@@ -461,11 +402,6 @@ button:active {
     font-size: 27px;
     overflow-wrap: anywhere;
 }
-
-
-/* =========================================
-   HISTORY SEARCH
-   ========================================= */
 
 .history-search {
     display: grid;
@@ -488,11 +424,6 @@ button:active {
     font-size: 13px;
     color: var(--green);
 }
-
-
-/* =========================================
-   HISTORY TABLE
-   ========================================= */
 
 .table-wrapper {
     width: 100%;
@@ -528,11 +459,6 @@ tr:hover td {
     background: #273449;
 }
 
-
-/* =========================================
-   EMPTY MESSAGES
-   ========================================= */
-
 #emptyMessage,
 #emptySavingsMessage,
 #emptyEmergencySavingsMessage,
@@ -541,11 +467,6 @@ tr:hover td {
     font-size: 13px;
     margin-top: 12px;
 }
-
-
-/* =========================================
-   FOOTER
-   ========================================= */
 
 footer {
     text-align: center;
@@ -558,13 +479,7 @@ footer p {
     margin: 5px 0;
 }
 
-
-/* =========================================
-   RESPONSIVE DESIGN
-   ========================================= */
-
 @media (max-width: 750px) {
-
     body {
         padding: 12px;
     }
@@ -601,11 +516,9 @@ footer p {
         font-size: 12px;
         padding: 9px 10px;
     }
-
 }
 
 @media (max-width: 450px) {
-
     .card {
         padding: 16px;
     }
@@ -631,5 +544,4 @@ footer p {
     .saving-item .delete-btn {
         margin-left: auto;
     }
-
 }
