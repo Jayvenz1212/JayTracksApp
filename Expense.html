@@ -13,10 +13,12 @@
     <link rel="stylesheet" href="Expenses.css">
     <link rel="manifest" href="manifest.json">
 </head>
+
 <body>
 
 <div class="container">
 
+    <!-- HEADER -->
     <header>
         <h1>🟢 JayTracks</h1>
         <p>Daily Allowance & Expense Tracker</p>
@@ -25,8 +27,8 @@
             Checking connection...
         </span>
 
-        <div class="page-navigation">
-            <a href="Expense.html" class="nav-link">
+        <nav class="page-navigation">
+            <a href="Expense.html" class="nav-link active">
                 💰 Daily Expenses
             </a>
 
@@ -37,21 +39,28 @@
             <a href="Workout.html" class="nav-link">
                 💪 Workout Tracker
             </a>
-        </div>
+
+            <a href="Macro.html" class="nav-link">
+                🥗 Macro Tracker
+            </a>
+        </nav>
     </header>
+
 
     <!-- SELECT DATE -->
     <section class="card">
-        <h2>Select Date</h2>
+        <h2>📅 Select Date</h2>
 
         <input type="date" id="selectedDate">
 
         <p id="currentDate"></p>
     </section>
 
+
     <!-- DAILY ALLOWANCE -->
     <section class="card allowance-card">
-        <h2>Daily Allowance</h2>
+
+        <h2>💵 Daily Allowance</h2>
 
         <p>Enter the allowance you received on the selected date.</p>
 
@@ -71,7 +80,9 @@
         </form>
 
         <h2 id="budgetDisplay">₱0.00</h2>
+
     </section>
+
 
     <!-- SUMMARY -->
     <section class="summary-grid">
@@ -98,9 +109,11 @@
 
     </section>
 
+
     <!-- ALLOWANCE USAGE -->
     <section class="card">
-        <h2>Allowance Usage</h2>
+
+        <h2>📊 Allowance Usage</h2>
 
         <div class="progress-bar">
             <div id="progressFill"></div>
@@ -109,11 +122,143 @@
         <p id="budgetMessage">
             Enter your allowance to begin.
         </p>
+
     </section>
+
+
+    <!-- BUDGET BREAKDOWN -->
+    <section class="card allocation-card">
+
+        <div class="section-heading">
+            <div>
+                <h2>📊 Budget Breakdown</h2>
+                <p>Your allowance is automatically divided into planned amounts.</p>
+            </div>
+        </div>
+
+        <div class="allocation-total-box">
+            <p>Total Planned Allocation</p>
+            <h2 id="allocationTotal">₱0.00</h2>
+        </div>
+
+
+        <!-- TRANSPORTATION -->
+        <div class="allocation-item">
+
+            <div class="allocation-heading">
+                <h3>🚌 Transportation</h3>
+                <span>33.33%</span>
+            </div>
+
+            <div class="allocation-details">
+                <p>Planned: <strong id="planned-transportation">₱0.00</strong></p>
+                <p>Spent: <strong id="actual-transportation">₱0.00</strong></p>
+                <p>Remaining: <strong id="remaining-transportation">₱0.00</strong></p>
+            </div>
+
+            <div class="allocation-bar">
+                <div id="fill-transportation"></div>
+            </div>
+
+        </div>
+
+
+        <!-- FOOD -->
+        <div class="allocation-item">
+
+            <div class="allocation-heading">
+                <h3>🍱 Food</h3>
+                <span>33.33%</span>
+            </div>
+
+            <div class="allocation-details">
+                <p>Planned: <strong id="planned-food">₱0.00</strong></p>
+                <p>Spent: <strong id="actual-food">₱0.00</strong></p>
+                <p>Remaining: <strong id="remaining-food">₱0.00</strong></p>
+            </div>
+
+            <div class="allocation-bar">
+                <div id="fill-food"></div>
+            </div>
+
+        </div>
+
+
+        <!-- REGULAR SAVINGS -->
+        <div class="allocation-item">
+
+            <div class="allocation-heading">
+                <h3>💰 Regular Savings</h3>
+                <span>16.67%</span>
+            </div>
+
+            <div class="allocation-details">
+                <p>Planned: <strong id="planned-savings">₱0.00</strong></p>
+                <p>Actually Saved: <strong id="actual-savings">₱0.00</strong></p>
+                <p>Remaining Target: <strong id="remaining-savings">₱0.00</strong></p>
+            </div>
+
+            <div class="allocation-bar">
+                <div id="fill-savings"></div>
+            </div>
+
+        </div>
+
+
+        <!-- SCHOOL / OTHER -->
+        <div class="allocation-item">
+
+            <div class="allocation-heading">
+                <h3>📚 School / Other</h3>
+                <span>10%</span>
+            </div>
+
+            <div class="allocation-details">
+                <p>Planned: <strong id="planned-school">₱0.00</strong></p>
+                <p>Spent: <strong id="actual-school">₱0.00</strong></p>
+                <p>Remaining: <strong id="remaining-school">₱0.00</strong></p>
+            </div>
+
+            <div class="allocation-bar">
+                <div id="fill-school"></div>
+            </div>
+
+        </div>
+
+
+        <!-- EMERGENCY -->
+        <div class="allocation-item">
+
+            <div class="allocation-heading">
+                <h3>🛟 Emergency Savings</h3>
+                <span>6.67%</span>
+            </div>
+
+            <div class="allocation-details">
+                <p>Planned: <strong id="planned-emergency">₱0.00</strong></p>
+                <p>Emergency Expenses: <strong id="actual-emergency-expenses">₱0.00</strong></p>
+                <p>Actually Saved: <strong id="actual-emergency">₱0.00</strong></p>
+                <p>Remaining Target: <strong id="remaining-emergency">₱0.00</strong></p>
+            </div>
+
+            <div class="allocation-bar">
+                <div id="fill-emergency"></div>
+            </div>
+
+        </div>
+
+        <p class="allocation-note">
+            These are suggested allocations. Your actual expenses and savings
+            are recorded separately below.
+        </p>
+
+    </section>
+
 
     <!-- ADD EXPENSE -->
     <section class="card">
-        <h2>Add Expense</h2>
+
+        <h2>🛒 Add Expense</h2>
 
         <form id="expenseForm">
 
@@ -126,11 +271,19 @@
             >
 
             <select id="expenseCategory" required>
+
                 <option value="">Select Category</option>
+
                 <option value="Transportation">Transportation</option>
+
                 <option value="Food">Food</option>
+
                 <option value="School Expenses">School Expenses</option>
+
                 <option value="Personal / Other">Personal / Other</option>
+
+                <option value="Emergency">Emergency</option>
+
             </select>
 
             <input
@@ -151,13 +304,16 @@
         <div id="expenseList"></div>
 
         <p id="emptyMessage">No expenses recorded yet.</p>
+
     </section>
 
-    <!-- SAVINGS -->
-    <section class="card">
-        <h2>Save Money</h2>
 
-        <p>Record how much you actually saved.</p>
+    <!-- REGULAR SAVINGS -->
+    <section class="card">
+
+        <h2>💰 Regular Savings</h2>
+
+        <p>Record how much money you actually saved.</p>
 
         <form id="savingsForm">
 
@@ -193,11 +349,57 @@
         <div id="todaySavingsList"></div>
 
         <p id="emptySavingsMessage">No savings recorded yet.</p>
+
     </section>
+
+
+    <!-- EMERGENCY SAVINGS -->
+    <section class="card emergency-card">
+
+        <h2>🛟 Emergency Savings</h2>
+
+        <p>
+            Set aside money for unexpected expenses or future emergencies.
+        </p>
+
+        <form id="emergencySavingsForm">
+
+            <input
+                type="number"
+                id="emergencySavingsAmount"
+                placeholder="Emergency savings amount (₱)"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <button type="submit">Add Emergency Savings</button>
+
+        </form>
+
+        <div class="emergency-summary">
+
+            <p>Total Emergency Savings</p>
+
+            <h2 id="emergencySavingsTotal">₱0.00</h2>
+
+        </div>
+
+        <h3>Emergency Savings for Selected Date</h3>
+
+        <div id="emergencySavingsList"></div>
+
+        <p id="emptyEmergencySavingsMessage">
+            No emergency savings recorded yet.
+        </p>
+
+    </section>
+
 
     <!-- DAILY HISTORY -->
     <section class="card">
-        <h2>Daily History</h2>
+
+        <h2>📅 Daily History</h2>
 
         <div class="history-search">
 
@@ -207,7 +409,7 @@
                 Search Date
             </button>
 
-            <button type="button" id="clearHistorySearch">
+            <button type="button" id="clearHistorySearch" class="secondary-btn">
                 Show All
             </button>
 
@@ -218,41 +420,55 @@
         <div class="table-wrapper">
 
             <table>
+
                 <thead>
                     <tr>
                         <th>Date</th>
                         <th>Allowance</th>
                         <th>Expenses</th>
                         <th>Savings</th>
+                        <th>Emergency Savings</th>
                         <th>Remaining</th>
                         <th>Action</th>
                     </tr>
                 </thead>
 
                 <tbody id="historyList"></tbody>
+
             </table>
 
         </div>
 
         <p id="emptyHistory">No history available yet.</p>
+
     </section>
 
+
+    <!-- FOOTER -->
     <footer>
+
         <p>JayTracks © 2026 | Personal Expense Tracker</p>
+
         <p>Your data is saved on this device.</p>
+
     </footer>
 
 </div>
+
 
 <script src="Expenses.js"></script>
 
 <script>
 if ("serviceWorker" in navigator) {
+
     window.addEventListener("load", () => {
+
         navigator.serviceWorker.register("./sw.js")
             .then(() => console.log("JayTracks offline mode ready"))
             .catch(error => console.error("Service Worker error:", error));
+
     });
+
 }
 </script>
 
